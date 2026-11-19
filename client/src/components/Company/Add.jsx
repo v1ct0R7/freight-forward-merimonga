@@ -41,7 +41,6 @@ const Add = () => {
     <form onSubmit={onSubmitHandler}
       className='flex flex-col w-full items-start gap-3'
     >
-      <p>ALL COMPANIES</p>
       <div>
 
         <div>

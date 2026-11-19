@@ -4,6 +4,7 @@ import Company from "./Company";
 import Customers from "./Customers";
 import Drivers from "./Drivers";
 import Workers from "./Workers";
+import Orders from "./Orders";
 
 
 export {
@@ -12,5 +13,6 @@ export {
   Company,
   Drivers,
   Customers,
+  Orders,
   Workers,
 }
