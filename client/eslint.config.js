@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // shadcn components export their variants next to the component
+    files: ['src/components/shadcn/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])
