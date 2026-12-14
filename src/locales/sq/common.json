@@ -1,0 +1,142 @@
+{
+  "common": {
+    "optional": "opsionale",
+    "close": "Mbyll",
+    "previous": "Mëparshmi",
+    "next": "Tjetri",
+    "skip": "Kalo te përmbajtja",
+    "sampleData": "Të dhëna shembull",
+    "loading": "Duke u ngarkuar…",
+    "retry": "Provo përsëri",
+    "save": "Ruaj",
+    "cancel": "Anulo",
+    "delete": "Fshi",
+    "edit": "Ndrysho",
+    "add": "Shto",
+    "back": "Kthehu",
+    "continue": "Vazhdo",
+    "undo": "Zhbëj",
+    "yes": "Po",
+    "no": "Jo",
+    "offline": "Nuk ka lidhje me internetin. Të dhënat do të rifreskohen kur të rikthehet lidhja.",
+    "errorLoad": "Nuk arritëm t'i ngarkojmë të dhënat.",
+    "empty": "Asgjë për të shfaqur.",
+    "seller": "Shitësi",
+    "buyer": "Blerësi",
+    "example": "Shembull",
+    "estimate": "Vlerësim",
+    "showMore": "Shfaq më shumë",
+    "page": "Faqja {{page}} nga {{pages}}"
+  },
+  "nav": {
+    "label": "Navigimi kryesor",
+    "services": "Shërbimet",
+    "how": "Si funksionon",
+    "track": "Gjurmo",
+    "faq": "Pyetje",
+    "ctaTop": "Llogarit",
+    "ctaBottom": "dërgesën",
+    "ctaShort": "Llogarit",
+    "loginTop": "Hyr",
+    "loginBottom": "në llogari",
+    "panelTop": "Paneli",
+    "panelBottom": "im",
+    "login": "Hyr",
+    "panel": "Paneli",
+    "menu": "Menyja",
+    "switchLanguage": "Ndrysho gjuhën në {{lng}}"
+  },
+  "footer": {
+    "tagline": "Transport mallrash në rrugë, det dhe ajër, nga dera në derë.",
+    "explore": "Eksploro",
+    "contact": "Kontakt",
+    "navLabel": "Lidhjet e faqes",
+    "address": "Adresa",
+    "phone": "Telefoni",
+    "email": "Email",
+    "hours": "Orari",
+    "terms": "Kushtet",
+    "privacy": "Privatësia"
+  },
+  "errors": {
+    "title": "Diçka nuk shkoi siç duhej",
+    "generic": "Rifresko faqen. Nëse problemi vazhdon, na shkruaj.",
+    "chunk": "Faqja u përditësua ndërkohë. Rifresko për të marrë versionin e ri.",
+    "reload": "Rifresko",
+    "home": "Faqja kryesore",
+    "network": "Serveri nuk po përgjigjet. Kontrollo lidhjen dhe provo përsëri.",
+    "server": "Serveri pati një problem. Provo përsëri pas pak.",
+    "notFound": "Nuk u gjet."
+  },
+  "notFound": {
+    "title": "Kjo faqe nuk ekziston.",
+    "body": "Ndoshta po kërkon një dërgesë. Shkruaj numrin e gjurmimit dhe të çojmë direkt atje.",
+    "home": "Kthehu te faqja kryesore"
+  },
+  "modes": {
+    "road": "Rrugë",
+    "sea": "Det",
+    "air": "Ajër",
+    "recommend": "Më rekomando"
+  },
+  "services": {
+    "ltl": "Ngarkesë e pjesshme (LTL)",
+    "ftl": "Kamion i plotë (FTL)",
+    "lcl": "Ngarkesë e grupuar (LCL)",
+    "fcl": "Kontejner i plotë (FCL)",
+    "standard": "Standard",
+    "express": "Ekspres (korrier)"
+  },
+  "units": {
+    "20DV": "Kontejner 20' DV",
+    "40DV": "Kontejner 40' DV",
+    "40HC": "Kontejner 40' HC",
+    "TRAILER136": "Rimorkio 13,6 m"
+  },
+  "status": {
+    "draft": "Draft",
+    "awaiting_quote": "Në pritje të ofertës",
+    "quote_ready": "Ofertë gati",
+    "confirmed": "Konfirmuar",
+    "picked_up": "Marrë",
+    "in_transit": "Në transit",
+    "in_customs": "Në doganë",
+    "out_for_delivery": "Në shpërndarje",
+    "delivered": "Dorëzuar",
+    "delayed": "Vonesë",
+    "cancelled": "Anuluar"
+  },
+  "packaging": {
+    "box": "Kuti",
+    "pallet": "Paletë",
+    "crate": "Arkë druri",
+    "drum": "Fuçi",
+    "bag": "Thes",
+    "roll": "Rrotull",
+    "other": "Tjetër"
+  },
+  "incoterms": {
+    "stages": {
+      "pickup": "Marrja",
+      "exportClearance": "Zhdoganimi i eksportit",
+      "mainCarriage": "Transporti kryesor",
+      "insurance": "Sigurimi",
+      "importClearance": "Zhdoganimi i importit",
+      "duties": "Detyrimet doganore",
+      "delivery": "Dorëzimi"
+    },
+    "names": {
+      "EXW": "Ex Works",
+      "FCA": "Free Carrier",
+      "CPT": "Carriage Paid To",
+      "CIP": "Carriage and Insurance Paid To",
+      "DAP": "Delivered at Place",
+      "DPU": "Delivered at Place Unloaded",
+      "DDP": "Delivered Duty Paid",
+      "FAS": "Free Alongside Ship",
+      "FOB": "Free on Board",
+      "CFR": "Cost and Freight",
+      "CIF": "Cost, Insurance and Freight"
+    }
+  }
+}
