@@ -1,15 +1,11 @@
-import ListPage from "../components/ListPage"
-import { drivers } from "../data/sampleData"
-
-const columns = [
-  { key: "name", label: "Emri" },
-  { key: "company", label: "Kompania" },
-  { key: "phone", label: "Telefoni" },
-  { key: "email", label: "Email" },
-]
+import React from 'react'
 
 const Drivers = () => {
-  return <ListPage title="Shoferët" columns={columns} rows={drivers} searchLabel="Kërko shofer" />
+  return (
+    <div>
+      <h1>Drivers</h1>
+    </div>
+  )
 }
 
 export default Drivers

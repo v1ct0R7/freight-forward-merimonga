@@ -1,13 +1,11 @@
-import ListPage from "../components/ListPage"
-import { customers } from "../data/sampleData"
-
-const columns = [
-  { key: "name", label: "Emri" },
-  { key: "email", label: "Email" },
-]
+import React from 'react'
 
 const Customers = () => {
-  return <ListPage title="Klientët" columns={columns} rows={customers} searchLabel="Kërko klient" />
+  return (
+    <div>
+      <h1>Customers</h1>
+    </div>
+  )
 }
 
 export default Customers
