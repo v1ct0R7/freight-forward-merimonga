@@ -1,0 +1,126 @@
+{
+  "landing": {
+    "seoTitle": "Transport mallrash në rrugë, det dhe ajër",
+    "seoDescription": "Llogarit peshën e faturueshme, merr ofertën e detajuar dhe ndiq dërgesën deri në dorëzim. Rrugë, det dhe ajër, nga dera në derë.",
+    "hero": {
+      "scroll": "Rrëshqit për të nisur",
+      "a": "Ngarkesa jote, në lëvizje.",
+      "b": "Çdo kilogram i matur. Çdo kilometër i dukshëm.",
+      "c": "Një partner, nga dera në derë."
+    },
+    "modes": {
+      "title": "Rrugë, det, ajër. Një ofertë e vetme.",
+      "lanes": "Linjat që shërbejmë",
+      "cards": {
+        "road": {
+          "label": "Rrugë · LTL / FTL",
+          "title": "Ngarkesa të plota dhe të pjesshme",
+          "body": "Zgjidhe kur malli udhëton brenda rajonit dhe në Europë, me marrje te dera dhe afate të parashikueshme.",
+          "cta": "Fillo me rrugë"
+        },
+        "sea": {
+          "label": "Det · FCL / LCL",
+          "title": "Kontejnerë FCL dhe ngarkesa LCL",
+          "body": "Zgjidhe për vëllime të mëdha ose mallra nga larg, kur kostoja për kilogram ka më shumë rëndësi se shpejtësia.",
+          "cta": "Fillo me det"
+        },
+        "air": {
+          "label": "Ajër · Standard / Ekspres",
+          "title": "Kur koha ka rëndësi",
+          "body": "Zgjidhe për mallra urgjente, të vogla ose me vlerë të lartë, kur çdo ditë në rrugë kushton.",
+          "cta": "Fillo me ajër"
+        }
+      }
+    },
+    "calc": {
+      "title": "Sa peshon vërtet dërgesa jote?",
+      "example": "Shembull",
+      "intro": "Dy kuti me ajër, 60 × 40 × 40 cm, 10 kg secila.",
+      "boxes": "2 kuti · 60 × 40 × 40 cm · 10 kg secila",
+      "real": "Pesha reale",
+      "volumetric": "Pesha vëllimore",
+      "chargeable": "Pesha e faturueshme, ajër",
+      "why": "Kutitë zënë më shumë vend në avion sesa peshojnë, prandaj faturohen {{chargeable}} kg dhe jo {{real}} kg: gjithmonë më e madhja nga të dyja.",
+      "formula": "{{cm3}} cm³ ÷ {{divisor}} = {{volumetric}} kg",
+      "noPrice": "Çmimi del në ofertën tënde, pas hyrjes.",
+      "cta": "Hyr dhe llogarit tënden",
+      "ctaUser": "Llogarit tënden"
+    },
+    "steps": {
+      "title": "Si lëviz dërgesa jote",
+      "items": {
+        "1": {
+          "title": "Na trego çfarë dërgon",
+          "body": "Rruga, paketat dhe malli. Pesha e faturueshme llogaritet ndërsa shkruan, me të njëjtat rregulla që përdorim për ofertën."
+        },
+        "2": {
+          "title": "Merr ofertën e detajuar",
+          "body": "Çdo zë i çmimit veç e veç, kush e paguan sipas Incoterm-it, çfarë përfshihet dhe çfarë jo."
+        },
+        "3": {
+          "title": "Ne e marrim dhe e dokumentojmë",
+          "body": "Marrja te dera ose në terminal, dokumentet e transportit dhe, kur duhet, zhdoganimi."
+        },
+        "4": {
+          "title": "Ti e ndjek deri në dorëzim",
+          "body": "Statusi, ngjarjet dhe pozicioni në hartë, me numrin e gjurmimit, deri në dorëzim."
+        }
+      },
+      "quoteCard": "Oferta",
+      "quoteFreight": "Transporti kryesor",
+      "quoteSurcharges": "Shtesat",
+      "quoteOptional": "Shërbime opsionale",
+      "quoteTaxes": "Taksat, veç",
+      "media": {
+        "1": "Vizatim i një pakete me përmasat e saj",
+        "2": "Skicë e një oferte me zërat e çmimit",
+        "3": "Kamion në rampën e një magazine",
+        "4": "Rrugë që bashkohen në një vijë të vetme"
+      }
+    },
+    "services": {
+      "title": "Shërbime shtesë",
+      "label": "Shërbimet",
+      "prev": "Shërbimi i mëparshëm",
+      "next": "Shërbimi tjetër",
+      "items": {
+        "customs": { "title": "Zhdoganim", "body": "Deklaratat e eksportit dhe importit, përmes agjentit doganor. Detyrimet vlerësohen veç nga çmimi i transportit." },
+        "insurance": { "title": "Sigurim i ngarkesës", "body": "Mbulim për humbje ose dëmtim gjatë transportit, mbi vlerën e mallit dhe të transportit." },
+        "warehousing": { "title": "Magazinim", "body": "Ruajtje e përkohshme para ose pas transportit, kur malli nuk dorëzohet menjëherë." },
+        "dangerous": { "title": "Mallra të rrezikshme", "body": "Transport sipas klasës së rrezikut dhe numrit UN, me dokumentet dhe paketimin përkatës." },
+        "temperature": { "title": "Temperaturë e kontrolluar", "body": "Për mallra që duhet të qëndrojnë brenda një intervali temperature gjatë gjithë rrugës." }
+      }
+    },
+    "statement": "Çdo dërgesë fillon me një numër të saktë.",
+    "faq": {
+      "title": "Pyetje të shpeshta",
+      "items": {
+        "volumetric": {
+          "q": "Çfarë është pesha vëllimore?",
+          "a": "Transportuesit faturojnë hapësirën që zë malli, jo vetëm peshën. Pesha vëllimore llogaritet nga përmasat: për ajër, vëllimi në cm³ pjesëtohet me një pjesëtues, p.sh. 6 000. Faturohet më e madhja midis peshës reale dhe peshës vëllimore."
+        },
+        "prohibited": {
+          "q": "Çfarë nuk mund të dërgoj?",
+          "a": "Mallrat e ndaluara varen nga mënyra e transportit dhe nga vendet ku kalon dërgesa. Na pyet para se ta dërgosh. Mallrat e rrezikshme pranohen vetëm të deklaruara, me numrin UN dhe fletën e sigurisë.",
+          "list": "Nuk pranojmë:"
+        },
+        "insurance": {
+          "q": "A është malli i siguruar?",
+          "a": "Sigurimi i ngarkesës është opsional dhe zgjidhet te dërgesa. Mbulimi llogaritet mbi vlerën e mallit plus transportin; çmimi del në ofertë."
+        },
+        "customs": {
+          "q": "Kush merret me doganën?",
+          "a": "Sipas Incoterm-it që zgjedh, zhdoganimi i eksportit dhe i importit i takon shitësit ose blerësit. Tabela “Kush paguan” te dërgesa e tregon për çdo etapë. Detyrimet dhe TVSH e importit vlerësohen veç nga çmimi ynë."
+        },
+        "times": {
+          "q": "Sa zgjat transporti?",
+          "a": "Varet nga rruga, mënyra e transportit dhe zhdoganimi. Afati i vlerësuar jepet në ofertë dhe përditësohet gjatë gjurmimit."
+        },
+        "tracking": {
+          "q": "Si e ndjek dërgesën?",
+          "a": "Me numrin e gjurmimit te faqja Gjurmo, pa hyrë në llogari. Pas hyrjes, në panel sheh të gjitha detajet, dokumentet dhe historinë."
+        }
+      }
+    }
+  }
+}

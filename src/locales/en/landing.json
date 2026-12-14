@@ -1,0 +1,126 @@
+{
+  "landing": {
+    "seoTitle": "Freight by road, sea and air",
+    "seoDescription": "Calculate the chargeable weight, get a detailed quote and follow your shipment until delivery. Road, sea and air, door to door.",
+    "hero": {
+      "scroll": "Scroll to start",
+      "a": "Your cargo, on the move.",
+      "b": "Every kilogram measured. Every kilometre visible.",
+      "c": "One partner, door to door."
+    },
+    "modes": {
+      "title": "Road, sea, air. One single quote.",
+      "lanes": "Lanes we serve",
+      "cards": {
+        "road": {
+          "label": "Road · LTL / FTL",
+          "title": "Full and part loads",
+          "body": "Choose it when the goods travel within the region and across Europe, with door pickup and predictable transit times.",
+          "cta": "Start with road"
+        },
+        "sea": {
+          "label": "Sea · FCL / LCL",
+          "title": "FCL containers and LCL cargo",
+          "body": "Choose it for large volumes or goods from far away, when cost per kilogram matters more than speed.",
+          "cta": "Start with sea"
+        },
+        "air": {
+          "label": "Air · Standard / Express",
+          "title": "When time matters",
+          "body": "Choose it for urgent, small or high-value goods, when every day on the road costs.",
+          "cta": "Start with air"
+        }
+      }
+    },
+    "calc": {
+      "title": "How much does your shipment really weigh?",
+      "example": "Example",
+      "intro": "Two boxes by air, 60 × 40 × 40 cm, 10 kg each.",
+      "boxes": "2 boxes · 60 × 40 × 40 cm · 10 kg each",
+      "real": "Actual weight",
+      "volumetric": "Volumetric weight",
+      "chargeable": "Chargeable weight, air",
+      "why": "The boxes take more space on the plane than they weigh, so {{chargeable}} kg is charged, not {{real}} kg: always the greater of the two.",
+      "formula": "{{cm3}} cm³ ÷ {{divisor}} = {{volumetric}} kg",
+      "noPrice": "The price comes in your quote, after you log in.",
+      "cta": "Log in and calculate yours",
+      "ctaUser": "Calculate yours"
+    },
+    "steps": {
+      "title": "How your shipment moves",
+      "items": {
+        "1": {
+          "title": "Tell us what you are sending",
+          "body": "Route, packages and goods. The chargeable weight is calculated as you type, with the same rules we use for the quote."
+        },
+        "2": {
+          "title": "Get the detailed quote",
+          "body": "Every price item on its own line, who pays it under the Incoterm, what is included and what is not."
+        },
+        "3": {
+          "title": "We pick it up and document it",
+          "body": "Pickup at the door or at the terminal, the transport documents and, when needed, customs clearance."
+        },
+        "4": {
+          "title": "You follow it until delivery",
+          "body": "Status, events and position on the map, with the tracking number, until delivery."
+        }
+      },
+      "quoteCard": "Quote",
+      "quoteFreight": "Main carriage",
+      "quoteSurcharges": "Surcharges",
+      "quoteOptional": "Optional services",
+      "quoteTaxes": "Taxes, separate",
+      "media": {
+        "1": "Drawing of a package with its dimensions",
+        "2": "Sketch of a quote with its price items",
+        "3": "A truck at a warehouse loading dock",
+        "4": "Routes merging into a single line"
+      }
+    },
+    "services": {
+      "title": "Additional services",
+      "label": "Services",
+      "prev": "Previous service",
+      "next": "Next service",
+      "items": {
+        "customs": { "title": "Customs clearance", "body": "Export and import declarations through the customs agent. Duties are estimated separately from the freight price." },
+        "insurance": { "title": "Cargo insurance", "body": "Cover for loss or damage in transit, on the value of the goods and the freight." },
+        "warehousing": { "title": "Warehousing", "body": "Temporary storage before or after transport, when the goods cannot be delivered at once." },
+        "dangerous": { "title": "Dangerous goods", "body": "Transport by hazard class and UN number, with the right documents and packaging." },
+        "temperature": { "title": "Temperature controlled", "body": "For goods that must stay within a temperature range for the whole journey." }
+      }
+    },
+    "statement": "Every shipment starts with an exact number.",
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "volumetric": {
+          "q": "What is volumetric weight?",
+          "a": "Carriers charge for the space the goods take, not only their weight. Volumetric weight comes from the dimensions: for air, the volume in cm³ is divided by a divisor, e.g. 6,000. The greater of actual and volumetric weight is charged."
+        },
+        "prohibited": {
+          "q": "What can I not send?",
+          "a": "Prohibited goods depend on the transport mode and the countries the shipment passes through. Ask us before you send. Dangerous goods are accepted only when declared, with the UN number and the safety data sheet.",
+          "list": "We do not accept:"
+        },
+        "insurance": {
+          "q": "Are the goods insured?",
+          "a": "Cargo insurance is optional and chosen in the shipment. Cover is calculated on the value of the goods plus freight; the price is shown in the quote."
+        },
+        "customs": {
+          "q": "Who handles customs?",
+          "a": "Depending on the Incoterm you choose, export and import clearance fall to the seller or the buyer. The “Who pays” table in the shipment shows it for each stage. Duties and import VAT are estimated separately from our price."
+        },
+        "times": {
+          "q": "How long does transport take?",
+          "a": "It depends on the route, the transport mode and customs. The estimated transit time is in the quote and is updated while tracking."
+        },
+        "tracking": {
+          "q": "How do I follow my shipment?",
+          "a": "With the tracking number on the Track page, without logging in. After logging in, the dashboard shows all details, documents and history."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "common": {
+    "optional": "optional",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "skip": "Skip to content",
+    "sampleData": "Sample data",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "back": "Back",
+    "continue": "Continue",
+    "undo": "Undo",
+    "yes": "Yes",
+    "no": "No",
+    "offline": "You are offline. Data will refresh when the connection is back.",
+    "errorLoad": "We could not load the data.",
+    "empty": "Nothing to show.",
+    "seller": "Seller",
+    "buyer": "Buyer",
+    "example": "Example",
+    "estimate": "Estimate",
+    "showMore": "Show more",
+    "page": "Page {{page}} of {{pages}}"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "services": "Services",
+    "how": "How it works",
+    "track": "Track",
+    "faq": "Questions",
+    "ctaTop": "Calculate",
+    "ctaBottom": "your shipment",
+    "ctaShort": "Calculate",
+    "loginTop": "Log in",
+    "loginBottom": "to your account",
+    "panelTop": "My",
+    "panelBottom": "dashboard",
+    "login": "Log in",
+    "panel": "Dashboard",
+    "menu": "Menu",
+    "switchLanguage": "Switch language to {{lng}}"
+  },
+  "footer": {
+    "tagline": "Freight by road, sea and air, door to door.",
+    "explore": "Explore",
+    "contact": "Contact",
+    "navLabel": "Site links",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Hours",
+    "terms": "Terms",
+    "privacy": "Privacy"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "generic": "Reload the page. If the problem continues, write to us.",
+    "chunk": "The site was updated in the meantime. Reload to get the new version.",
+    "reload": "Reload",
+    "home": "Home page",
+    "network": "The server is not responding. Check your connection and try again.",
+    "server": "The server had a problem. Try again shortly.",
+    "notFound": "Not found."
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "body": "Maybe you are looking for a shipment. Enter the tracking number and we will take you straight there.",
+    "home": "Back to the home page"
+  },
+  "modes": {
+    "road": "Road",
+    "sea": "Sea",
+    "air": "Air",
+    "recommend": "Recommend for me"
+  },
+  "services": {
+    "ltl": "Part load (LTL)",
+    "ftl": "Full truck (FTL)",
+    "lcl": "Groupage (LCL)",
+    "fcl": "Full container (FCL)",
+    "standard": "Standard",
+    "express": "Express (courier)"
+  },
+  "units": {
+    "20DV": "20' DV container",
+    "40DV": "40' DV container",
+    "40HC": "40' HC container",
+    "TRAILER136": "13.6 m trailer"
+  },
+  "status": {
+    "draft": "Draft",
+    "awaiting_quote": "Awaiting quote",
+    "quote_ready": "Quote ready",
+    "confirmed": "Confirmed",
+    "picked_up": "Picked up",
+    "in_transit": "In transit",
+    "in_customs": "In customs",
+    "out_for_delivery": "Out for delivery",
+    "delivered": "Delivered",
+    "delayed": "Delayed",
+    "cancelled": "Cancelled"
+  },
+  "packaging": {
+    "box": "Box",
+    "pallet": "Pallet",
+    "crate": "Wooden crate",
+    "drum": "Drum",
+    "bag": "Bag",
+    "roll": "Roll",
+    "other": "Other"
+  },
+  "incoterms": {
+    "stages": {
+      "pickup": "Pickup",
+      "exportClearance": "Export clearance",
+      "mainCarriage": "Main carriage",
+      "insurance": "Insurance",
+      "importClearance": "Import clearance",
+      "duties": "Customs duties",
+      "delivery": "Delivery"
+    },
+    "names": {
+      "EXW": "Ex Works",
+      "FCA": "Free Carrier",
+      "CPT": "Carriage Paid To",
+      "CIP": "Carriage and Insurance Paid To",
+      "DAP": "Delivered at Place",
+      "DPU": "Delivered at Place Unloaded",
+      "DDP": "Delivered Duty Paid",
+      "FAS": "Free Alongside Ship",
+      "FOB": "Free on Board",
+      "CFR": "Cost and Freight",
+      "CIF": "Cost, Insurance and Freight"
+    }
+  }
+}
