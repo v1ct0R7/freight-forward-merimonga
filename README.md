@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dërgesa: public site and client portal
 
 React 19 + Vite + Tailwind CSS 4 (JavaScript). Albanian is the default language, English the second.
@@ -67,3 +68,15 @@ docs/             handoff notes, contrast measurements, screenshots
 ```
 
 See `HANDOFF.md` for what is mocked, what the company must confirm, and the assumptions made.
+=======
+# Logistic-system-dispatcher-app
+
+- Contributor Deivi
+- Contributor Elvis
+- Contributor Juri
+
+Merimonga123
+
+test test
+ndryshime nga deivi njekohesisht me jurin
+>>>>>>> main

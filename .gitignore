@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -14,6 +15,10 @@ dist-ssr
 .env
 
 # Editor directories and files
+=======
+# Ignore editor files
+
+>>>>>>> main
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -22,6 +27,7 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+<<<<<<< HEAD
 *.sw?
 
 # Tests
@@ -31,3 +37,6 @@ playwright-report
 blob-report
 .env.*
 !.env.example
+=======
+*.sw?
+>>>>>>> main
