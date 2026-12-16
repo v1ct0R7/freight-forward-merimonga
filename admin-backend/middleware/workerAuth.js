@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import workerModel from "../models/workerModel.js";
 
 const workerAuth = async (req, res, next) => {
   try {
@@ -12,10 +13,16 @@ const workerAuth = async (req, res, next) => {
       return res.json({ success: false, message: "Not authorized" });
     }
 
+    // a worker that was deleted or deactivated loses access right away
+    const worker = await workerModel.findByPk(decoded.id);
+    if (!worker || !worker.isActive) {
+      return res.json({ success: false, message: "Not authorized" });
+    }
+
+    req.body = req.body || {};
     req.body.workerId = decoded.id;
     next();
   } catch (error) {
-    console.log(error);
     res.json({ success: false, message: "Not authorized" });
   }
 };

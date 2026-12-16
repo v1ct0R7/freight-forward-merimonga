@@ -1,11 +1,22 @@
 import userModel from "../models/userModel.js";
+import orderModel from "../models/orderModel.js";
+import containerModel from "../models/containerModel.js";
 
-// list customers (password and cart are never returned)
+// list customers with the orders they have done (password is never returned)
 const listCustomers = async (req, res) => {
   try {
     const customers = await userModel.findAll({
-      attributes: { exclude: ["password", "cartData"] },
-      order: [["id", "DESC"]],
+      attributes: { exclude: ["password"] },
+      include: [
+        {
+          model: orderModel,
+          include: [{ model: containerModel, attributes: ["id", "name", "status"] }],
+        },
+      ],
+      order: [
+        ["id", "DESC"],
+        [orderModel, "id", "DESC"],
+      ],
     });
     res.json({ success: true, customers });
   } catch (error) {
@@ -14,7 +25,7 @@ const listCustomers = async (req, res) => {
   }
 };
 
-// delete customer
+// delete customer (their orders are kept)
 const removeCustomer = async (req, res) => {
   try {
     const { id } = req.body;
