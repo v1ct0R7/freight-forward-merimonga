@@ -2,38 +2,42 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import connectDB from "./config/db.js";
-import connectCloudinary from "./config/cloudinary.js";
 import "./models/index.js";
-import userRouter from "./routes/userRoute.js";
-import productRouter from "./routes/productRoute.js";
-import cartRouter from "./routes/cartRoute.js";
-import orderRouter from "./routes/orderRoute.js";
+import adminRouter from "./routes/adminRoute.js";
 import companyRouter from "./routes/companyRoute.js";
 import driverRouter from "./routes/driverRoute.js";
 import workerRouter from "./routes/workerRoute.js";
 import customerRouter from "./routes/customerRoute.js";
+import orderRouter from "./routes/orderRoute.js";
+import containerRouter from "./routes/containerRoute.js";
+
+// the server cannot work without these values (see .env.example)
+const required = ["JWT_SECRET", "WORKER_JWT_SECRET", "ADMIN_EMAIL", "ADMIN_PASSWORD"];
+const missing = required.filter((key) => !process.env[key]);
+if (missing.length) {
+  console.log("Missing values in .env:", missing.join(", "));
+  process.exit(1);
+}
 
 const app = express();
 const port = process.env.PORT || 4000;
 connectDB();
-connectCloudinary();
 
 app.use(express.json());
 app.use(cors());
 
-app.use("/api/user", userRouter);
-app.use("/api/product", productRouter);
-app.use("/api/cart", cartRouter);
-app.use("/api/order", orderRouter);
+app.use("/api/admin", adminRouter);
 app.use("/api/company", companyRouter);
 app.use("/api/driver", driverRouter);
 app.use("/api/worker", workerRouter);
 app.use("/api/customer", customerRouter);
+app.use("/api/order", orderRouter);
+app.use("/api/container", containerRouter);
 
 app.get("/", (req, res) => {
   res.send("API working");
 });
 
 app.listen(port, () => {
-  console.log("Server started on port ", port);
+  console.log("Server started on port", port);
 });
