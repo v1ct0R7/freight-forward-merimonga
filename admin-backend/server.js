@@ -24,7 +24,17 @@ const port = process.env.PORT || 4000;
 connectDB();
 
 app.use(express.json());
-app.use(cors());
+const allowedOrigins = [process.env.ADMIN_URL, "http://localhost:5000"].filter(Boolean);
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  },
+}));
 
 app.use("/api/admin", adminRouter);
 app.use("/api/company", companyRouter);
