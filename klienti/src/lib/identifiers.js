@@ -82,7 +82,7 @@ export function isValidPostalCode(v, country) {
   return /^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(s)
 }
 
-/** Dërgesa tracking numbers are shipment ids (DRG-YYYY-NNNNNN), plus container and AWB numbers. */
+/** Merimonga tracking numbers are shipment ids (DRG-YYYY-NNNNNN), plus container and AWB numbers. */
 export function isTrackingNumber(v) {
   const s = String(v ?? '').trim().toUpperCase()
   return /^DRG-\d{4}-\d{6}$/.test(s) || isValidContainerNumber(s) || isValidAwb(s)

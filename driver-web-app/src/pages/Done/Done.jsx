@@ -1,7 +1,17 @@
-// driver-web-app/src/pages/Dashboard/Dashboard.jsx
+// driver-web-app/src/pages/Done/Done.jsx
+import {useEffect} from "react";
+import {useNavigate} from "react-router-dom";
 import "./Done.css"
 
 const Done = () => {
+    const navigate = useNavigate();
+
+    // back to the list after the animation
+    useEffect(() => {
+        const timer = setTimeout(() => navigate("/dashboard", {replace: true}), 3000);
+        return () => clearTimeout(timer);
+    }, [navigate]);
+
     return (
         <div className="flex min-h-screen justify-center items-center bg-success">
                 <svg viewBox="0 0 100 100" className="h-50 w-50" fill="none"

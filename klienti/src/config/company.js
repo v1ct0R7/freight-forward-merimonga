@@ -3,7 +3,7 @@
  * Anything left null is omitted from the page; nothing is invented.
  */
 export const COMPANY = {
-  name: 'Dërgesa',
+  name: 'Merimonga',
   legalName: null,
   taxNumber: null,
   address: null,

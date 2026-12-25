@@ -46,30 +46,19 @@ function QuoteMedia() {
   )
 }
 
-function DockMedia({ wireRef }) {
-  return (
-    <div className="relative h-full bg-graphite">
-      <Still name="step-dock" width={1080} height={1350} className="absolute inset-0 h-full w-full" />
-      <div ref={wireRef} className="absolute inset-0 opacity-0">
-        <Still name="step-dock-wire" width={1080} height={1350} className="h-full w-full" />
-      </div>
-    </div>
-  )
-}
-
-function RouteMedia() {
+/** Steps 3 and 4: pictures of the same truck as in the hero. */
+function PhotoMedia({ name }) {
   return (
     <div className="relative h-full bg-ink">
-      <Still name="step-route" width={1080} height={1350} className="absolute inset-0 h-full w-full" />
+      <Still name={name} width={1080} height={1350} className="absolute inset-0 h-full w-full" />
     </div>
   )
 }
 
-function Media({ id, wireRef }) {
+function Media({ id }) {
   if (id === '1') return <PackageMedia />
   if (id === '2') return <QuoteMedia />
-  if (id === '3') return <DockMedia wireRef={wireRef} />
-  return <RouteMedia />
+  return <PhotoMedia name={id === '3' ? 'step-load' : 'step-route'} />
 }
 
 /** "How your shipment moves": four numbered steps, text on the left, sticky media on the right. */
@@ -81,7 +70,6 @@ export function StepsSection() {
   const sticky = desktop && !reduced
   const root = useRef(null)
   const items = useRef([])
-  const wire = useRef(null)
   const [active, setActive] = useState(0)
 
   const m = useMotionLibs(!reduced)
@@ -91,7 +79,6 @@ export function StepsSection() {
     const { gsap, ScrollTrigger, SplitText } = m
     const splits = []
     const ctx = gsap.context(() => {}, root)
-    const wireEl = wire.current
     ctx.add(() => [...items.current].forEach((li, i) => {
       const split = SplitText.create(li.querySelectorAll('[data-split]'), { type: 'words,chars', aria: 'none', wordsClass: 'inline-block whitespace-nowrap' })
       splits.push(split)
@@ -107,9 +94,6 @@ export function StepsSection() {
           start: 'top 55%',
           end: 'bottom 55%',
           onToggle: (self) => { if (self.isActive) setActive(i) },
-          onUpdate: (self) => {
-            if (i === 2 && wireEl) wireEl.style.opacity = String(Math.min(1, Math.max(0, (self.progress - 0.25) * 2)))
-          },
         })
       }
     }))
@@ -143,8 +127,8 @@ export function StepsSection() {
                   </p>
                 </div>
                 {!sticky && (
-                  <div className="aspect-[4/5] max-h-[70dvh] overflow-hidden rounded-[10px] sm:aspect-[4/3]" role="img" aria-label={t(`landing.steps.media.${id}`)}>
-                    <Media id={id} wireRef={id === '3' ? wire : undefined} />
+                  <div className="aspect-[4/5] max-h-[70dvh] overflow-hidden rounded-[20px] sm:aspect-[4/3]" role="img" aria-label={t(`landing.steps.media.${id}`)}>
+                    <Media id={id} />
                   </div>
                 )}
               </li>
@@ -153,7 +137,7 @@ export function StepsSection() {
           {sticky && (
             <div>
               <div className="sticky top-0 flex h-screen-d items-center py-24">
-                <div className="relative aspect-[4/5] max-h-full w-full overflow-hidden rounded-[10px]">
+                <div className="relative aspect-[4/5] max-h-full w-full overflow-hidden rounded-[20px]">
                   {STEPS.map((id, i) => (
                     <div
                       key={id}
@@ -162,7 +146,7 @@ export function StepsSection() {
                       aria-hidden={active !== i}
                       className={cn('absolute inset-0 transition-[opacity,transform] duration-700', active === i ? 'opacity-100' : 'scale-[1.02] opacity-0')}
                     >
-                      <Media id={id} wireRef={id === '3' ? wire : undefined} />
+                      <Media id={id} />
                     </div>
                   ))}
                 </div>

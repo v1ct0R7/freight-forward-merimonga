@@ -5,6 +5,7 @@ import { SERVICES } from '@/config/services'
 import { cn } from '@/lib/utils'
 import { Still } from './Still'
 
+const PHOTOS = { customs: 'card-sea', insurance: 'step-load', warehousing: 'hero-1', dangerous: 'night', temperature: 'card-road' }
 const ICONS = { customs: FileCheck2, insurance: ShieldCheck, warehousing: Warehouse, dangerous: TriangleAlert, temperature: Thermometer }
 
 function Tabs({ items }) {
@@ -19,7 +20,7 @@ function Tabs({ items }) {
           aria-current={selected === i ? 'true' : undefined}
           onClick={() => scrollTo(i)}
           className={cn(
-            'inline-flex min-h-11 items-center rounded-[6px] border px-4 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
+            'inline-flex min-h-11 items-center rounded-full border px-5 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
             selected === i ? 'border-ink bg-ink text-white' : 'border-mist bg-white text-ink hover:bg-mist/60',
           )}
         >
@@ -50,16 +51,11 @@ export function ServicesCarousel() {
           <CarouselContent className="mt-8">
             {items.map((s, i) => {
               const Icon = ICONS[s.id]
-              const photo = i % 2 === 0
               return (
                 <CarouselItem key={s.id} aria-label={`${i + 1} / ${items.length}`} className="md:basis-[70%] lg:basis-1/2">
-                  <article className={cn('relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[10px] p-6 sm:aspect-[16/11] sm:p-8', photo ? 'bg-ink text-white' : 'bg-nardo text-white')}>
-                    {photo && (
-                      <>
-                        <Still name="terminal" width={1920} height={1080} className="absolute inset-0 h-full w-full scale-110 blur-[10px]" />
-                        <div aria-hidden className="absolute inset-0 bg-ink/55" />
-                      </>
-                    )}
+                  <article className={"relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[20px] bg-ink p-6 text-white sm:aspect-[16/11] sm:p-8"}>
+                    <Still name={PHOTOS[s.id]} width={1600} height={1000} className="absolute inset-0 h-full w-full" />
+                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(18_20_22/0.94),rgb(18_20_22/0.66)_45%,rgb(18_20_22/0.1)_85%)]" />
                     <div className="relative">
                       <Icon aria-hidden className="size-8" strokeWidth={1.5} />
                       <p className="mt-8 font-mono text-[12px] text-white">{`0${i + 1} / 0${items.length}`}</p>

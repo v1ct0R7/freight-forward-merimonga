@@ -17,6 +17,7 @@ const Form = ({ token, order, customers, onClose, onSaved }) => {
     length: order ? String(order.length) : "",
     width: order ? String(order.width) : "",
     height: order ? String(order.height) : "",
+    quantity: order ? String(order.quantity) : "1",
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -26,7 +27,7 @@ const Form = ({ token, order, customers, onClose, onSaved }) => {
     setForm((f) => ({ ...f, [key]: value }));
   };
 
-  const volume = (Number(form.length) * Number(form.width) * Number(form.height)) / 1000000;
+  const volume = (Number(form.length) * Number(form.width) * Number(form.height) * Number(form.quantity)) / 1000000;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -61,7 +62,10 @@ const Form = ({ token, order, customers, onClose, onSaved }) => {
           required
         />
         <Field label="Description" value={form.description} onChange={change("description")} placeholder="What is being shipped" />
-        <Field label="Weight (kg)" value={form.weight} onChange={change("weight")} {...numberProps} />
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Pieces" value={form.quantity} onChange={change("quantity")} {...numberProps} min="1" step="1" />
+          <Field label="Total weight (kg)" value={form.weight} onChange={change("weight")} {...numberProps} />
+        </div>
 
         <div className="grid grid-cols-3 gap-3">
           <Field label="Length (cm)" value={form.length} onChange={change("length")} {...numberProps} />

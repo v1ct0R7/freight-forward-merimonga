@@ -24,13 +24,16 @@ function mswDevWorker() {
   }
 }
 
+// The client backend (backend/client). Same address for the browser, so the login cookie just works.
+const proxy = { '/api': process.env.CLIENT_BACKEND_URL || 'http://localhost:4001' }
+
 export default defineConfig({
   plugins: [react(), tailwindcss(), mswDevWorker()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  server: { port: 5000 },
-  preview: { port: 5000 },
+  server: { port: 5000, strictPort: true, proxy },
+  preview: { port: 5000, proxy },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1600,

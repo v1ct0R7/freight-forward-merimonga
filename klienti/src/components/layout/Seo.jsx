@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 /** Title, description, share image, hreflang and robots. React 19 hoists these into <head>. */
 export function Seo({ title, description, image = '/og/share.jpg', noindex = false, path = '/' }) {
   const { i18n } = useTranslation()
-  const full = title ? `${title} · Dërgesa` : 'Dërgesa'
+  const full = title ? `${title} · Merimonga` : 'Merimonga'
   return (
     <>
       <title>{full}</title>

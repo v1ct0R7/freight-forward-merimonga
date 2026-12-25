@@ -10,8 +10,8 @@ export function Statement() {
     <section data-nav-theme="dark" className="relative bg-ink text-white">
       <Notch direction="up" fill="var(--color-ink)" />
       <div className="relative flex min-h-[80dvh] items-center overflow-hidden">
-        <Still name="statement" width={1920} height={1080} className="absolute inset-0 h-full w-full opacity-80" />
-        <div aria-hidden className="absolute inset-0 bg-ink/40" />
+        <Still name="night" width={1920} height={1080} className="absolute inset-0 h-full w-full opacity-80" />
+        <div aria-hidden className="absolute inset-0 bg-ink/45" />
         <p className="relative mx-auto max-w-[1360px] px-5 text-center text-section text-balance sm:px-10">
           {COMPANY.statement ?? t('landing.statement')}
         </p>

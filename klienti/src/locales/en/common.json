@@ -34,17 +34,13 @@
     "how": "How it works",
     "track": "Track",
     "faq": "Questions",
-    "ctaTop": "Calculate",
-    "ctaBottom": "your shipment",
-    "ctaShort": "Calculate",
-    "loginTop": "Log in",
-    "loginBottom": "to your account",
-    "panelTop": "My",
-    "panelBottom": "dashboard",
+    "ctaShort": "Ship",
     "login": "Log in",
     "panel": "Dashboard",
     "menu": "Menu",
-    "switchLanguage": "Switch language to {{lng}}"
+    "switchLanguage": "Switch language to {{lng}}",
+    "cta": "Ship your goods",
+    "language": "Language"
   },
   "footer": {
     "tagline": "Freight by road, sea and air, door to door.",

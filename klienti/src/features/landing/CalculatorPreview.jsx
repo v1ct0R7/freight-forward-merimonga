@@ -8,7 +8,7 @@ import { IsoBox } from '@/features/shipment/fields/IsoBox'
 import { Skeleton } from '@/components/shadcn/skeleton'
 import { useSession } from '@/features/auth/session'
 import { formatNumber } from '@/lib/format'
-import { wizardLink } from './links'
+import { wizardProps } from './links'
 
 /** The worked example of section 6.5. Every number comes from the calculation engine. */
 const EXAMPLE = {
@@ -47,7 +47,7 @@ export function CalculatorPreview() {
       <div className="mx-auto max-w-[1360px] px-5 pb-24 sm:px-10 lg:pb-36">
         <h2 id="calc-title" className="mx-auto max-w-[12em] text-center text-section text-balance">{t('landing.calc.title')}</h2>
         <div className="mt-14 grid items-stretch gap-6 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="flex flex-col rounded-[10px] border border-mist bg-white p-6 sm:p-8">
+          <div className="flex flex-col rounded-[20px] border border-mist bg-white p-6 sm:p-8">
             <span className="inline-flex w-fit items-center rounded-[4px] bg-ink px-2 py-1 font-mono text-[11px] tracking-[0.06em] text-white uppercase">{t('landing.calc.example')}</span>
             <p className="mt-5 text-title">{t('landing.calc.intro')}</p>
             <p className="mt-2 font-mono text-[13px] text-nardo-deep">{t('landing.calc.boxes')}</p>
@@ -76,7 +76,7 @@ export function CalculatorPreview() {
             <p className="mt-2 text-[14px] text-white/70">{t('landing.calc.noPrice')}</p>
             <div className="mt-auto pt-8">
               <Button asChild size="lg" className="w-full justify-between sm:w-auto">
-                <Link to={wizardLink(user, 'air')}>{user ? t('landing.calc.ctaUser') : t('landing.calc.cta')}<ArrowRight aria-hidden /></Link>
+                <Link {...wizardProps(user, 'air')}>{user ? t('landing.calc.ctaUser') : t('landing.calc.cta')}<ArrowRight aria-hidden /></Link>
               </Button>
             </div>
           </Notch>

@@ -26,19 +26,25 @@ export const router = createBrowserRouter([
       {
         lazy: page(() => import('@/components/layout/PublicLayout')),
         children: [
-          { index: true, lazy: page(() => import('@/features/landing/LandingPage')) },
+          {
+            // the login is a popup, so its routes live inside the landing page
+            lazy: page(() => import('@/features/landing/LandingPage')),
+            children: [
+              { index: true, element: null },
+              {
+                lazy: page(() => import('@/features/auth/AuthDialog')),
+                children: [
+                  { path: 'hyr', lazy: page(() => import('@/features/auth/LoginPage')) },
+                  { path: 'regjistrohu', lazy: page(() => import('@/features/auth/RegisterPage')) },
+                  { path: 'rivendos-fjalekalimin', lazy: page(() => import('@/features/auth/ResetPasswordPage')) },
+                ],
+              },
+            ],
+          },
           { path: 'gjurmo', lazy: page(() => import('@/features/tracking/TrackingPage')) },
           { path: 'gjurmo/:number', lazy: page(() => import('@/features/tracking/TrackingPage')) },
           ...devRoutes,
           { path: '*', lazy: page(() => import('@/components/layout/NotFound')) },
-        ],
-      },
-      {
-        lazy: page(() => import('@/features/auth/AuthLayout')),
-        children: [
-          { path: 'hyr', lazy: page(() => import('@/features/auth/LoginPage')) },
-          { path: 'regjistrohu', lazy: page(() => import('@/features/auth/RegisterPage')) },
-          { path: 'rivendos-fjalekalimin', lazy: page(() => import('@/features/auth/ResetPasswordPage')) },
         ],
       },
       {

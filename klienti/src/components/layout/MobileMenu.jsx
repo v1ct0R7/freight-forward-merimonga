@@ -4,12 +4,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/comp
 import { LanguageSwitch } from './LanguageSwitch'
 
 /** Full-height navigation sheet for screens under 1024 px. Mounted open; closing unmounts it. */
-export default function MobileMenu({ links, user, onClose }) {
+export default function MobileMenu({ links, user, onLanding, onClose }) {
   const { t } = useTranslation()
   const item = 'flex min-h-12 items-center rounded-[6px] px-3 text-2xl hover:bg-white/10'
   return (
     <Sheet open onOpenChange={(open) => { if (!open) onClose() }}>
-      <SheetContent side="right" className="bg-nardo text-white" onCloseAutoFocus={(e) => e.preventDefault()}>
+      <SheetContent side="right" className="bg-nardo-deep text-white" onCloseAutoFocus={(e) => e.preventDefault()}>
         <SheetHeader>
           <SheetTitle className="text-white">{t('nav.menu')}</SheetTitle>
         </SheetHeader>
@@ -24,7 +24,7 @@ export default function MobileMenu({ links, user, onClose }) {
         </ul>
         <div className="mt-auto grid gap-2 p-5">
           <SheetClose asChild>
-            <Link to={user ? '/app' : '/hyr'} className="inline-flex h-12 items-center justify-center rounded-[6px] bg-white font-mono text-[12px] text-ink uppercase">
+            <Link to={user ? '/app' : '/hyr'} preventScrollReset={onLanding && !user} className="inline-flex h-12 items-center justify-center rounded-full bg-white text-[15px] font-medium text-ink">
               {user ? t('nav.panel') : t('nav.login')}
             </Link>
           </SheetClose>

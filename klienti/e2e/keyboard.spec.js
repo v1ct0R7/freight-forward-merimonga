@@ -103,23 +103,28 @@ test('the whole flow works with the keyboard only', async ({ page }) => {
   await expect(page.getByText('Konfirmuar').first()).toBeVisible()
 })
 
+test('the skip link is the first stop on the main page', async ({ page }) => {
+  await freshStart(page)
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Kalo te përmbajtja' })).toBeFocused()
+})
+
 test('focus is visible on interactive elements', async ({ page }) => {
   await freshStart(page)
   await page.goto('/hyr')
-  const skip = page.getByRole('link', { name: 'Kalo te përmbajtja' })
-  await expect(page.locator('#f-password')).toBeVisible()
+  // The popup puts the focus in the first field and keeps Tab inside.
+  await expect(page.getByLabel('Email')).toBeFocused()
   const ring = () => page.evaluate(() => {
     const s = getComputedStyle(document.activeElement)
     return s.outlineStyle !== 'none' || s.boxShadow !== 'none'
   })
-  await page.keyboard.press('Tab')
-  await expect(skip).toBeFocused()
-  expect(await ring()).toBe(true)
   // Every control on the sign-in page shows a ring when reached by Tab.
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab')
     const tag = await page.evaluate(() => document.activeElement.tagName)
-    if (tag === 'BODY') break
+    expect(await page.evaluate(() => Boolean(document.activeElement.closest('[role=dialog]')))).toBe(true)
     expect(await ring(), `focus ring on stop ${i + 1} (${tag})`).toBe(true)
   }
 })

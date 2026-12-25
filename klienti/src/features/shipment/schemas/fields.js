@@ -97,6 +97,7 @@ export function isWeekend(isoDate) {
 
 /** Files: PDF, JPG or PNG by extension and by sniffed content type, ≤ 10 MB, ≤ 10 files. */
 export const fileMetaSchema = z.object({
+  id: z.string().optional(), // finds the file again when the form is sent
   name: z.string(),
   size: z.number(),
   type: z.string(),

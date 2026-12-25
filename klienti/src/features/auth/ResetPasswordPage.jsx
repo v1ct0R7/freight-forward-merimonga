@@ -37,7 +37,7 @@ function RequestReset() {
       <AuthCard title={t('auth.reset.sentTitle')}>
         <div className="grid gap-4" role="status">
           <p>{t('auth.reset.sentBody')}</p>
-          <Button asChild variant="light"><Link to="/hyr">{t('auth.reset.backToLogin')}</Link></Button>
+          <Button asChild variant="light"><Link to="/hyr" preventScrollReset>{t('auth.reset.backToLogin')}</Link></Button>
         </div>
       </AuthCard>
     )
@@ -52,7 +52,7 @@ function RequestReset() {
             {m.isPending && <Loader2 aria-hidden className="animate-spin" />}
             {t('auth.reset.submit')}
           </Button>
-          <p className="text-center text-[15px]"><Link className="underline underline-offset-2" to="/hyr">{t('auth.reset.backToLogin')}</Link></p>
+          <p className="text-center text-[15px]"><Link className="underline underline-offset-2" preventScrollReset to="/hyr">{t('auth.reset.backToLogin')}</Link></p>
         </form>
       </FormProvider>
     </AuthCard>
@@ -68,7 +68,7 @@ function SetNewPassword({ token }) {
       <AuthCard title={t('auth.reset.doneTitle')}>
         <div className="grid gap-4" role="status">
           <p>{t('auth.reset.doneBody')}</p>
-          <Button asChild variant="light"><Link to="/hyr">{t('auth.login.submit')}</Link></Button>
+          <Button asChild variant="light"><Link to="/hyr" preventScrollReset>{t('auth.login.submit')}</Link></Button>
         </div>
       </AuthCard>
     )

@@ -8,7 +8,7 @@ import { AppRoot } from './app/AppRoot'
 
 async function enableMocks() {
   // Statically false in production builds, so MSW and the mocks are tree-shaken away.
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS !== 'false') {
+  if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true') {
     const { startMocks } = await import('./mocks/browser')
     await startMocks()
     window.__DERGESA_MOCKS__ = true

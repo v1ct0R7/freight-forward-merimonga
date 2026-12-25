@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { hasWebGL } from './mapbox'
-
 let libs = null
 /** Loads gsap, ScrollTrigger, SplitText and Lenis once. */
 export function loadMotion() {
@@ -25,21 +23,34 @@ export function useMediaQuery(query) {
   return matches
 }
 
+/** True only with a real graphics card: drawn by the processor, the 3D scenes would stutter. */
+function hasFastWebGL() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+    if (!gl) return false
+    const info = gl.getExtension('WEBGL_debug_renderer_info')
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)
+  } catch {
+    return false
+  }
+}
+
 /**
  * What the landing may do on this device:
  * - reduced: prefers-reduced-motion. No pinning, smooth scroll, typing or 3D camera.
- * - scene: the 3D hero may run (not reduced, ≥ 768 px, WebGL, no data saver, ≥ 4 GB memory when reported).
+ * - scene: the 3D scenes may run (not reduced, WebGL, no data saver, ≥ 4 GB memory when reported).
  */
 export function useMotionPrefs() {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
-  const wide = useMediaQuery('(min-width: 768px)')
   const [capable] = useState(() => {
     if (typeof navigator === 'undefined') return false
     const saveData = navigator.connection?.saveData === true
     const lowMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4
-    return !saveData && !lowMemory && hasWebGL()
+    return !saveData && !lowMemory && hasFastWebGL()
   })
-  return { reduced, wide, scene: !reduced && wide && capable }
+  return { reduced, scene: !reduced && capable }
 }
 
 /** The motion libraries once loaded (null until then, and while `enabled` is false). */

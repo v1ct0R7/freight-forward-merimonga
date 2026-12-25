@@ -76,7 +76,7 @@ export default function PortalLayout() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen-d">
-        <div className="hidden w-64 bg-nardo lg:block" />
+        <div className="hidden w-64 bg-ink lg:block" />
         <div className="flex-1 p-8"><Skeleton className="h-10 w-64" /><Skeleton className="mt-6 h-40 w-full" /></div>
       </div>
     )
@@ -84,15 +84,15 @@ export default function PortalLayout() {
   if (!user) return <Navigate to={`/hyr?next=${encodeURIComponent(location.pathname + location.search)}`} replace />
 
   return (
-    <div className="min-h-screen-d bg-fog lg:grid lg:grid-cols-[256px_1fr] lg:bg-[linear-gradient(to_right,var(--color-nardo)_256px,var(--color-fog)_256px)]">
+    <div className="min-h-screen-d bg-fog lg:grid lg:grid-cols-[256px_1fr] lg:bg-[linear-gradient(to_right,var(--color-ink)_256px,var(--color-fog)_256px)]">
       <Seo title={t('portal.seoTitle')} noindex />
-      <aside className="sticky top-0 hidden h-screen-d flex-col gap-6 bg-nardo p-4 text-white lg:flex" aria-label={t('portal.nav.label')}>
-        <Logo to="/" inverted className="px-2" />
+      <aside className="sticky top-0 hidden h-screen-d flex-col gap-6 bg-ink p-4 text-white lg:flex" aria-label={t('portal.nav.label')}>
+        <Logo to="/" className="px-2" />
         <nav aria-label={t('portal.nav.label')} className="flex-1"><NavItems /></nav>
         <UserBlock user={user} />
       </aside>
-      <div className="sticky top-0 z-30 flex items-center justify-between bg-nardo px-4 py-2 text-white lg:hidden">
-        <Logo to="/" inverted />
+      <div className="sticky top-0 z-30 flex items-center justify-between bg-ink px-4 py-2 text-white lg:hidden">
+        <Logo to="/" />
         <Sheet>
           <SheetTrigger asChild>
             <button type="button" className="inline-flex size-11 items-center justify-center rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-white">
@@ -100,7 +100,7 @@ export default function PortalLayout() {
               <span className="sr-only">{t('nav.menu')}</span>
             </button>
           </SheetTrigger>
-          <SheetContent className="bg-nardo p-4 pt-16 text-white">
+          <SheetContent className="bg-ink p-4 pt-16 text-white">
             <SheetTitle className="sr-only">{t('nav.menu')}</SheetTitle>
             <nav aria-label={t('portal.nav.label')} className="flex-1"><SheetClose asChild><div><NavItems /></div></SheetClose></nav>
             <UserBlock user={user} />

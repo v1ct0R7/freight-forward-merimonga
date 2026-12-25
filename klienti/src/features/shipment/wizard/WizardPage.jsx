@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm, FormProvider, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ArrowLeft, ArrowRight, Loader2, Send, ChevronUp } from 'lucide-react'
@@ -25,7 +25,7 @@ import { ErrorSummary } from '@/components/form'
 import { applyServerErrors, flattenErrors } from '@/components/formUtils'
 import { Button } from '@/components/shadcn/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/shadcn/sheet'
-import { createQuote, uploadDocument, newIdempotencyKey } from '@/lib/api'
+import { createQuote, createShipment, uploadDocument, newIdempotencyKey } from '@/lib/api'
 import { PageHeader } from '@/features/portal/PageHeader'
 
 function useDebounced(value, ms) {
@@ -86,6 +86,7 @@ export default function WizardPage() {
   const { t } = useTranslation()
   const { user } = useSession()
   const navigate = useNavigate()
+  const qc = useQueryClient()
   const [params] = useSearchParams()
   const saveDraft = useDraftStore((s) => s.saveDraft)
   const clearDraft = useDraftStore((s) => s.clearDraft)
@@ -165,9 +166,18 @@ export default function WizardPage() {
       }
       idemRef.current ??= newIdempotencyKey()
       const payload = { values: { ...values, parties: { ...values.parties, documents: documents.map((d) => d.id) } } }
-      return createQuote(payload, idemRef.current)
+      // Only the mock has prices to accept; the real backend saves the order right away.
+      return window.__DERGESA_MOCKS__ ? createQuote(payload, idemRef.current) : createShipment(payload, idemRef.current)
     },
     onSuccess: (quote, values) => {
+      if (quote.shipmentId) {
+        idemRef.current = null
+        clearDraft(user.id)
+        qc.invalidateQueries({ queryKey: ['shipments'] })
+        toast.success(t('wizard.saved', { number: quote.number }))
+        navigate(`/app/dergesat/${quote.shipmentId}`)
+        return
+      }
       const local = orNull(() => serializeQuote(priceFor(values, cfg)))
       const diff = quoteDifference(local?.total, quote.quote?.total ?? local?.total)
       // The server's number is final; record any difference without personal data.
@@ -229,7 +239,7 @@ export default function WizardPage() {
               {last ? (
                 <Button type="submit" size="lg" disabled={submit.isPending} data-testid="request-quote">
                   {submit.isPending ? <Loader2 aria-hidden className="animate-spin" /> : <Send aria-hidden />}
-                  {submit.isPending ? t('wizard.sending') : t('wizard.requestQuote')}
+                  {submit.isPending ? t('wizard.sending') : t(window.__DERGESA_MOCKS__ ? 'wizard.requestQuote' : 'wizard.sendOrder')}
                 </Button>
               ) : (
                 <Button type="submit" variant="dark" size="lg">{t('common.continue')}<ArrowRight aria-hidden /></Button>

@@ -38,15 +38,43 @@ test.describe('landing', () => {
   test('a mode card leads through sign-in into the wizard with that mode', async ({ page }) => {
     await freshStart(page)
     await page.goto('/')
+    const tab = page.getByRole('tab', { name: 'Ajër' })
+    await tab.scrollIntoViewIfNeeded()
+    await tab.click()
     const air = page.locator(`a[href="/hyr?next=${encodeURIComponent('/app/dergese-e-re?menyra=air')}"]`).first()
     await air.scrollIntoViewIfNeeded()
     await air.click()
     await expect(page).toHaveURL(/\/hyr\?next=/)
+    // The login is a popup in the middle, half of the screen wide, the landing page stays behind it.
+    const popup = page.getByTestId('auth-popup')
+    await expect(popup).toBeVisible()
+    await page.waitForTimeout(600)
+    const { x, width } = await popup.boundingBox()
+    const screen = page.viewportSize().width
+    if (screen >= 768) {
+      expect(width / screen).toBeGreaterThan(0.45)
+      expect(width / screen).toBeLessThan(0.52)
+      expect(Math.abs(x + width / 2 - screen / 2)).toBeLessThan(10) // in the middle
+    }
     await page.getByLabel('Email').fill(DEMO.email)
     await page.locator('#f-password').fill(DEMO.password)
     await page.getByRole('button', { name: 'Hyr', exact: true }).click()
     await expect(page).toHaveURL(/\/app\/dergese-e-re\?menyra=air/)
     await expect(page.locator('#mode-air')).toBeChecked()
+  })
+
+  test('closing the popup returns to the same place on the page', async ({ page }) => {
+    await freshStart(page)
+    await page.goto('/')
+    await page.locator('#calc-title').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(500)
+    const before = await page.evaluate(() => window.scrollY)
+    await page.getByTestId('nav-cta').click()
+    await expect(page.getByTestId('auth-popup')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('auth-popup')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/$/)
+    expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(5)
   })
 
   test('with WebGL unavailable the page shows still frames and no errors', async ({ page }) => {
@@ -56,7 +84,7 @@ test.describe('landing', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('canvas')).toHaveCount(0)
-    await expect(page.locator('section.h-\\[300dvh\\]')).toHaveCount(0)
+    await expect(page.getByTestId('hero-3d')).toHaveCount(0)
     await page.locator('#calc-title').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('calc-chargeable')).toHaveText('32 kg')
     expect(errors).toEqual([])
@@ -72,7 +100,7 @@ test.describe('reduced motion', () => {
     await page.goto('/')
     const h1 = page.getByRole('heading', { level: 1 })
     await expect(h1).toBeVisible()
-    await expect(page.locator('section.h-\\[300dvh\\]')).toHaveCount(0)
+    await expect(page.getByTestId('hero-3d')).toHaveCount(0)
     await page.waitForTimeout(1500)
     await expect(page.locator('canvas')).toHaveCount(0)
     // Step copy is not split into fading characters.

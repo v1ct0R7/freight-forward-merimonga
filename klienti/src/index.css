@@ -40,6 +40,13 @@
   --animate-accordion-down: accordion-down 0.25s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-in;
 
+  --animate-menu-in: menu-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-popup-in: popup-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-popup-out: popup-out 0.22s ease-in forwards;
+
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(0.98) } to { opacity: 1; transform: none } }
+  @keyframes popup-in { from { opacity: 0; transform: translateY(28px) scale(0.96) } to { opacity: 1; transform: none } }
+  @keyframes popup-out { from { opacity: 1; transform: none } to { opacity: 0; transform: translateY(16px) scale(0.97) } }
   @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
   @keyframes fade-out { from { opacity: 1 } to { opacity: 0 } }
   @keyframes slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
@@ -187,6 +194,28 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: rgb(42 45 48 / 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* The login popup: nardo grey glass. Fields are darker glass, so white text stays readable. */
+.dark.glass-nardo {
+  --card: rgb(18 20 22 / 0.32);
+  --card-foreground: #ffffff;
+  --input: rgb(255 255 255 / 0.5);
+  --ring: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.92);
+  --color-danger-soft: #ffd6cf;
+  color: #ffffff;
+  background: linear-gradient(150deg, rgb(104 106 108 / 0.74), rgb(77 80 83 / 0.84) 55%, rgb(77 80 83 / 0.78));
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  box-shadow: 0 40px 120px -24px rgb(18 20 22 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dark.glass-nardo { background: var(--color-nardo-deep); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dark.glass-nardo { background: var(--color-nardo-deep); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* Height helpers: dvh with a vh fallback. */

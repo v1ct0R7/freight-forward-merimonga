@@ -1,0 +1,39 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "migrate": "node database/migrate.js",
+    "predev": "npm run migrate",
+    "dev": "concurrently -k -n admin,client,driver \"npm:dev:admin\" \"npm:dev:client\" \"npm:dev:driver\"",
+    "dev:admin": "nodemon --watch admin --watch database admin/server.js",
+    "dev:client": "nodemon --watch client --watch database client/server.js",
+    "dev:driver": "nodemon --watch driver --watch database driver/server.js",
+    "prestart:admin": "npm run migrate",
+    "start:admin": "node admin/server.js",
+    "prestart:client": "npm run migrate",
+    "start:client": "node client/server.js",
+    "prestart:driver": "npm run migrate",
+    "start:driver": "node driver/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^10.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^11.2.0",
+    "nodemon": "^3.1.14",
+    "sequelize": "^6.37.8",
+    "validator": "^13.15.0"
+  }
+}

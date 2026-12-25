@@ -19,6 +19,7 @@
     "packaging": "Zgjidh llojin e paketimit.",
     "email_required": "Shkruaj adresën e emailit.",
     "email": "Shkruaj një email të vlefshëm, p.sh. emri@kompania.al.",
+    "email_taken": "Ky email ka tashmë një llogari. Hyr me të.",
     "email_long": "Emaili është shumë i gjatë (maksimumi 254 karaktere).",
     "phone_required": "Shkruaj numrin e telefonit.",
     "phone": "Shkruaj një numër të vlefshëm, p.sh. 069 123 4567 ose +383 44 123 456.",

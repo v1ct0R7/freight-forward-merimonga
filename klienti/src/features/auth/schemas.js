@@ -10,7 +10,8 @@ export function passwordProblems(password, { email = '', company = '' } = {}) {
   const p = String(password ?? '')
   const lower = p.toLowerCase()
   if (p.length < LIMITS.password.min) return 'v.password_short'
-  if (p.length > LIMITS.password.max) return 'v.password_long'
+  // counted in bytes, like bcrypt on the server (ë and ç take two)
+  if (new TextEncoder().encode(p).length > LIMITS.password.max) return 'v.password_long'
   const local = String(email).split('@')[0].toLowerCase()
   if (local.length >= 3 && lower.includes(local)) return 'v.password_email'
   const co = String(company).toLowerCase().replace(/\s+/g, '')

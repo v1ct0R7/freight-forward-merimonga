@@ -3,10 +3,30 @@
     "seoTitle": "Freight by road, sea and air",
     "seoDescription": "Calculate the chargeable weight, get a detailed quote and follow your shipment until delivery. Road, sea and air, door to door.",
     "hero": {
-      "scroll": "Scroll to start",
+      "scroll": "Scroll",
       "a": "Your cargo, on the move.",
       "b": "Every kilogram measured. Every kilometre visible.",
-      "c": "One partner, door to door."
+      "c": "One partner, door to door.",
+      "sub": "Register your goods, we set them moving and you follow them to the door. Road, sea and air.",
+      "ship": "Ship your goods",
+      "track": "Track a shipment",
+      "facts": {
+        "title": "One standard semi-trailer",
+        "items": {
+          "length": {
+            "value": "13.6 m",
+            "label": "loading length"
+          },
+          "pallets": {
+            "value": "33",
+            "label": "euro pallets"
+          },
+          "load": {
+            "value": "24 t",
+            "label": "payload"
+          }
+        }
+      }
     },
     "modes": {
       "title": "Road, sea, air. One single quote.",
@@ -30,7 +50,8 @@
           "body": "Choose it for urgent, small or high-value goods, when every day on the road costs.",
           "cta": "Start with air"
         }
-      }
+      },
+      "pick": "Choose the mode of transport"
     },
     "calc": {
       "title": "How much does your shipment really weigh?",
@@ -84,11 +105,26 @@
       "prev": "Previous service",
       "next": "Next service",
       "items": {
-        "customs": { "title": "Customs clearance", "body": "Export and import declarations through the customs agent. Duties are estimated separately from the freight price." },
-        "insurance": { "title": "Cargo insurance", "body": "Cover for loss or damage in transit, on the value of the goods and the freight." },
-        "warehousing": { "title": "Warehousing", "body": "Temporary storage before or after transport, when the goods cannot be delivered at once." },
-        "dangerous": { "title": "Dangerous goods", "body": "Transport by hazard class and UN number, with the right documents and packaging." },
-        "temperature": { "title": "Temperature controlled", "body": "For goods that must stay within a temperature range for the whole journey." }
+        "customs": {
+          "title": "Customs clearance",
+          "body": "Export and import declarations through the customs agent. Duties are estimated separately from the freight price."
+        },
+        "insurance": {
+          "title": "Cargo insurance",
+          "body": "Cover for loss or damage in transit, on the value of the goods and the freight."
+        },
+        "warehousing": {
+          "title": "Warehousing",
+          "body": "Temporary storage before or after transport, when the goods cannot be delivered at once."
+        },
+        "dangerous": {
+          "title": "Dangerous goods",
+          "body": "Transport by hazard class and UN number, with the right documents and packaging."
+        },
+        "temperature": {
+          "title": "Temperature controlled",
+          "body": "For goods that must stay within a temperature range for the whole journey."
+        }
       }
     },
     "statement": "Every shipment starts with an exact number.",

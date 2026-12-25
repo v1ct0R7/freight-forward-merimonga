@@ -257,7 +257,7 @@ export default function ComponentsPage() {
             <p className="text-eyebrow text-white/80">Paneli me notch</p>
             <p className="mt-2 text-[3rem] leading-none num">32 kg</p>
           </Notch>
-          <div className="relative flex h-56 w-full items-center justify-center gap-4 overflow-hidden rounded-[10px] bg-[url('/stills/terminal.webp')] bg-cover bg-center p-6">
+          <div className="relative flex h-56 w-full items-center justify-center gap-4 overflow-hidden rounded-[10px] bg-[url('/stills/night.webp')] bg-cover bg-center p-6">
             <Glass tint="dark" className="rounded-[10px] p-5">Glass i errët · tekst i bardhë</Glass>
             <Glass tint="light" className="rounded-[10px] p-5">Glass i çelët · tekst ink</Glass>
           </div>

@@ -3,6 +3,15 @@ import StatusBadge from "../common/StatusBadge";
 import { containerName, formatDate, formatNumber, formatSize } from "../common/format";
 import { iconBtn, tableWrap, tdClass, thClass } from "../common/ui";
 
+// where the driver picks up or drops off the order
+const Stop = ({ label, place, party }) => (
+  <p className="whitespace-nowrap">
+    <span className="text-gray-500">{label}: </span>
+    {[party.street, party.city || place.city, party.country || place.country].filter(Boolean).join(", ")}
+    <span className="block text-xs text-gray-500">{[party.contact, party.phone].filter(Boolean).join(" · ")}</span>
+  </p>
+);
+
 const List = ({ orders, onEdit, onDelete }) => (
   <div className={tableWrap}>
     <table className="w-full text-sm">
@@ -11,6 +20,7 @@ const List = ({ orders, onEdit, onDelete }) => (
           <th className={thClass}>Order</th>
           <th className={thClass}>Customer</th>
           <th className={thClass}>Description</th>
+          <th className={thClass}>Pick up / Drop off</th>
           <th className={thClass}>Size</th>
           <th className={thClass}>Weight</th>
           <th className={thClass}>Volume</th>
@@ -23,7 +33,7 @@ const List = ({ orders, onEdit, onDelete }) => (
       <tbody className="divide-y divide-gray-200">
         {orders.length === 0 && (
           <tr>
-            <td colSpan={10} className="px-4 py-10 text-center text-gray-500">
+            <td colSpan={11} className="px-4 py-10 text-center text-gray-500">
               No orders yet
             </td>
           </tr>
@@ -31,9 +41,22 @@ const List = ({ orders, onEdit, onDelete }) => (
 
         {orders.map((order) => (
           <tr key={order.id} className="hover:bg-gray-50">
-            <td className={`${tdClass} font-medium text-black`}>#{order.id}</td>
+            <td className={`${tdClass} font-medium text-black`}>
+              #{order.id}
+              {order.Shipment && <span className="block text-xs font-normal text-gray-500">{order.Shipment.number}</span>}
+            </td>
             <td className={tdClass}>{order.User ? order.User.name : <span className="text-gray-400">Deleted customer</span>}</td>
             <td className={tdClass}>{order.description || "—"}</td>
+            <td className={tdClass}>
+              {order.Shipment ? (
+                <div className="space-y-1">
+                  <Stop label="From" place={order.Shipment.origin} party={order.Shipment.sender} />
+                  <Stop label="To" place={order.Shipment.destination} party={order.Shipment.receiver} />
+                </div>
+              ) : (
+                "—"
+              )}
+            </td>
             <td className={`${tdClass} whitespace-nowrap`}>{formatSize(order)}</td>
             <td className={`${tdClass} whitespace-nowrap`}>{formatNumber(order.weight)} kg</td>
             <td className={`${tdClass} whitespace-nowrap`}>{formatNumber(order.volume, 4)} m³</td>

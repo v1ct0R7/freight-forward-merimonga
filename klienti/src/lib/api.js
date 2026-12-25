@@ -75,6 +75,12 @@ export const getQuote = (id) => data(http.get(`/quotes/${encodeURIComponent(id)}
 export const listQuotes = (params) => data(http.get('/quotes', { params }))
 export const acceptQuote = (id, idempotencyKey) => data(http.post(`/quotes/${encodeURIComponent(id)}/accept`, null, { headers: { 'Idempotency-Key': idempotencyKey } }))
 
+/**
+ * Sends the shipment form. The backend saves it as an order and answers { shipmentId, number }.
+ * The mock (and a backend with prices) uses the quote step instead: createQuote, then acceptQuote.
+ */
+export const createShipment = (body, idempotencyKey) => data(http.post('/shipments', body, { headers: { 'Idempotency-Key': idempotencyKey } }))
+
 /* Shipments and tracking */
 export const listShipments = (params) => data(http.get('/shipments', { params }))
 export const getShipment = (id) => data(http.get(`/shipments/${encodeURIComponent(id)}`))

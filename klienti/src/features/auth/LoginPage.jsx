@@ -21,7 +21,7 @@ function PasswordField() {
     <Field>
       <div className="flex items-baseline justify-between gap-2">
         <FieldLabel htmlFor={a.id}>{t('auth.password')}</FieldLabel>
-        <Link to="/rivendos-fjalekalimin" className="inline-flex min-h-6 items-center text-[13px] text-white underline underline-offset-2">{t('auth.forgot')}</Link>
+        <Link to="/rivendos-fjalekalimin" preventScrollReset className="inline-flex min-h-6 items-center text-[13px] text-white underline underline-offset-2">{t('auth.forgot')}</Link>
       </div>
       <Controller name="password" render={({ field }) => (
         <PasswordInput id={a.id} autoComplete="current-password" aria-invalid={a.invalid || undefined} aria-describedby={a.describedBy} {...field} />
@@ -47,7 +47,7 @@ export default function LoginPage() {
   return (
     <AuthCard title={t('auth.login.title')} subtitle={t('auth.login.subtitle')}>
       <FormProvider {...form}>
-        <form noValidate onSubmit={onSubmit} className="grid gap-4 [&_label]:text-white" aria-describedby={errorKey ? 'login-error' : undefined}>
+        <form noValidate onSubmit={onSubmit} className="grid gap-4" aria-describedby={errorKey ? 'login-error' : undefined}>
           {expired && !errorKey && <AuthAlert tone="info">{t('auth.expired')}</AuthAlert>}
           {errorKey && <AuthAlert id="login-error">{t(errorKey)}</AuthAlert>}
           <TextField name="email" type="email" label={t('auth.email')} autoComplete="username" inputMode="email" spellCheck={false} />
@@ -62,9 +62,9 @@ export default function LoginPage() {
             {login.isPending && <Loader2 aria-hidden className="animate-spin" />}
             {login.isPending ? t('auth.login.pending') : t('auth.login.submit')}
           </Button>
-          <p className="text-center text-[15px] text-white/85">
+          <p className="text-center text-[15px] text-white/92">
             {t('auth.login.noAccount')}{' '}
-            <Link to={`/regjistrohu${params.get('next') ? `?next=${encodeURIComponent(params.get('next'))}` : ''}`} className="text-white underline underline-offset-2">{t('auth.login.register')}</Link>
+            <Link to={`/regjistrohu${params.get('next') ? `?next=${encodeURIComponent(params.get('next'))}` : ''}`} preventScrollReset className="text-white underline underline-offset-2">{t('auth.login.register')}</Link>
           </p>
         </form>
       </FormProvider>

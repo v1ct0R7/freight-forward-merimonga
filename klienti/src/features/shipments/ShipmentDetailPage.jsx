@@ -83,10 +83,10 @@ export default function ShipmentDetailPage() {
                     ))}
                   </dl>
                 </Section>
-                <Section id="sd-contact" title={t('shipments.contact')}>
+                {s.contact && <Section id="sd-contact" title={t('shipments.contact')}>
                   <p>{s.contact.name}</p>
                   <a className="mt-1 inline-flex min-h-11 items-center gap-2 text-signal-deep underline underline-offset-4" href={`mailto:${s.contact.email}?subject=${encodeURIComponent(s.number)}`}><Mail aria-hidden className="size-4" />{s.contact.email}</a>
-                </Section>
+                </Section>}
               </div>
             </div>
           </>

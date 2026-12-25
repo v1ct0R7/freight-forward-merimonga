@@ -34,17 +34,13 @@
     "how": "Si funksionon",
     "track": "Gjurmo",
     "faq": "Pyetje",
-    "ctaTop": "Llogarit",
-    "ctaBottom": "dërgesën",
-    "ctaShort": "Llogarit",
-    "loginTop": "Hyr",
-    "loginBottom": "në llogari",
-    "panelTop": "Paneli",
-    "panelBottom": "im",
+    "ctaShort": "Dërgo",
     "login": "Hyr",
     "panel": "Paneli",
     "menu": "Menyja",
-    "switchLanguage": "Ndrysho gjuhën në {{lng}}"
+    "switchLanguage": "Ndrysho gjuhën në {{lng}}",
+    "cta": "Dërgo mallin",
+    "language": "Gjuha"
   },
   "footer": {
     "tagline": "Transport mallrash në rrugë, det dhe ajër, nga dera në derë.",

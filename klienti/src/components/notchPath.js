@@ -1,5 +1,5 @@
 /**
- * Geometry for the Dërgesa notch: a wide central tab (62 % of the edge),
+ * Geometry for the Merimonga notch: a wide central tab (62 % of the edge),
  * 28 px deep, with 44 px angled shoulders and softened corners. Shoulder size
  * and depth stay constant in pixels at any width: the path is rebuilt from the
  * measured size, never stretched.

@@ -1,20 +1,18 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import HeroCanvas from './HeroCanvas'
+import SceneCanvas from './SceneCanvas'
 
 /**
- * Development only (/skena): renders one frame of the landing scene full screen,
- * so scripts/render-stills.mjs can capture the posters and stills.
- * ?p=0.5 for a hero frame, or ?view=road&wire=1 for a fixed view.
+ * Development only (/skena): one frozen frame of a 3D scene, full screen,
+ * so scripts/render-stills.mjs can capture the still images.
+ * ?p=0.5 for a hero frame, ?view=road for a fixed view, ?world=sea for another scene.
  */
 export default function StillsPage() {
   const [params] = useSearchParams()
   const [ready, setReady] = useState(false)
-  const view = params.get('view') || undefined
-  const progress = Number(params.get('p') ?? 0)
   return (
     <div className="fixed inset-0 bg-ink" data-ready={ready || undefined}>
-      <HeroCanvas view={view} progress={progress} wire={params.get('wire') === '1'} onReady={() => setReady(true)} />
+      <SceneCanvas world={params.get('world') ?? 'road'} view={params.get('view') ?? undefined} progress={Number(params.get('p') ?? 0)} time={Number(params.get('t') ?? 12)} onReady={() => setReady(true)} />
     </div>
   )
 }

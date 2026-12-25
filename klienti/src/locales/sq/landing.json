@@ -3,10 +3,30 @@
     "seoTitle": "Transport mallrash në rrugë, det dhe ajër",
     "seoDescription": "Llogarit peshën e faturueshme, merr ofertën e detajuar dhe ndiq dërgesën deri në dorëzim. Rrugë, det dhe ajër, nga dera në derë.",
     "hero": {
-      "scroll": "Rrëshqit për të nisur",
+      "scroll": "Rrëshqit",
       "a": "Ngarkesa jote, në lëvizje.",
       "b": "Çdo kilogram i matur. Çdo kilometër i dukshëm.",
-      "c": "Një partner, nga dera në derë."
+      "c": "Një partner, nga dera në derë.",
+      "sub": "Regjistro mallin, ne e nisim dhe ti e ndjek deri te dera e marrësit. Rrugë, det dhe ajër.",
+      "ship": "Dërgo mallin",
+      "track": "Gjurmo dërgesën",
+      "facts": {
+        "title": "Një gjysmërimorkio standarde",
+        "items": {
+          "length": {
+            "value": "13,6 m",
+            "label": "gjatësi ngarkimi"
+          },
+          "pallets": {
+            "value": "33",
+            "label": "europaleta"
+          },
+          "load": {
+            "value": "24 t",
+            "label": "ngarkesë"
+          }
+        }
+      }
     },
     "modes": {
       "title": "Rrugë, det, ajër. Një ofertë e vetme.",
@@ -30,7 +50,8 @@
           "body": "Zgjidhe për mallra urgjente, të vogla ose me vlerë të lartë, kur çdo ditë në rrugë kushton.",
           "cta": "Fillo me ajër"
         }
-      }
+      },
+      "pick": "Zgjidh mënyrën e transportit"
     },
     "calc": {
       "title": "Sa peshon vërtet dërgesa jote?",
@@ -84,11 +105,26 @@
       "prev": "Shërbimi i mëparshëm",
       "next": "Shërbimi tjetër",
       "items": {
-        "customs": { "title": "Zhdoganim", "body": "Deklaratat e eksportit dhe importit, përmes agjentit doganor. Detyrimet vlerësohen veç nga çmimi i transportit." },
-        "insurance": { "title": "Sigurim i ngarkesës", "body": "Mbulim për humbje ose dëmtim gjatë transportit, mbi vlerën e mallit dhe të transportit." },
-        "warehousing": { "title": "Magazinim", "body": "Ruajtje e përkohshme para ose pas transportit, kur malli nuk dorëzohet menjëherë." },
-        "dangerous": { "title": "Mallra të rrezikshme", "body": "Transport sipas klasës së rrezikut dhe numrit UN, me dokumentet dhe paketimin përkatës." },
-        "temperature": { "title": "Temperaturë e kontrolluar", "body": "Për mallra që duhet të qëndrojnë brenda një intervali temperature gjatë gjithë rrugës." }
+        "customs": {
+          "title": "Zhdoganim",
+          "body": "Deklaratat e eksportit dhe importit, përmes agjentit doganor. Detyrimet vlerësohen veç nga çmimi i transportit."
+        },
+        "insurance": {
+          "title": "Sigurim i ngarkesës",
+          "body": "Mbulim për humbje ose dëmtim gjatë transportit, mbi vlerën e mallit dhe të transportit."
+        },
+        "warehousing": {
+          "title": "Magazinim",
+          "body": "Ruajtje e përkohshme para ose pas transportit, kur malli nuk dorëzohet menjëherë."
+        },
+        "dangerous": {
+          "title": "Mallra të rrezikshme",
+          "body": "Transport sipas klasës së rrezikut dhe numrit UN, me dokumentet dhe paketimin përkatës."
+        },
+        "temperature": {
+          "title": "Temperaturë e kontrolluar",
+          "body": "Për mallra që duhet të qëndrojnë brenda një intervali temperature gjatë gjithë rrugës."
+        }
       }
     },
     "statement": "Çdo dërgesë fillon me një numër të saktë.",

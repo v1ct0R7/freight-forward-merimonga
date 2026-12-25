@@ -5,6 +5,8 @@
     "progress": "Hapat e dërgesës",
     "completed": "përfunduar",
     "stepOf": "Hapi {{n}} nga {{total}}",
+    "sendOrder": "Dërgo porosinë",
+    "saved": "Porosia {{number}} u dërgua.",
     "requestQuote": "Kërko ofertën",
     "sending": "Duke dërguar…",
     "draftRestored": "Vazhdove aty ku e le. Drafti yt u rikthye.",

@@ -5,6 +5,8 @@
     "progress": "Shipment steps",
     "completed": "completed",
     "stepOf": "Step {{n}} of {{total}}",
+    "sendOrder": "Send the order",
+    "saved": "Order {{number}} was sent.",
     "requestQuote": "Request the quote",
     "sending": "Sending…",
     "draftRestored": "You are back where you left off. Your draft was restored.",

@@ -4,8 +4,8 @@ Everything visual on the site is made for this project or comes from an open-sou
 
 | Asset | Source | Licence |
 |---|---|---|
-| 3D scene (truck, terminal, ship, cranes, warehouse, plane, routes) | Procedural geometry written in `src/features/landing/scene/world.js` | this project |
-| Still frames in `public/stills/` and `public/og/share.jpg` | Rendered from that scene by `npm run stills` (Playwright + SwiftShader, encoded with Pillow) | this project |
+| 3D scenes (truck and road, container ship and sea, cargo plane and clouds) | Procedural geometry written in `src/features/landing/scene/` (`truck.js`, `highway.js`, `ship.js`, `plane.js`) | this project |
+| Still frames in `public/stills/` and `public/og/share.jpg` | Rendered from that scene by `npm run stills` (Playwright, encoded with Pillow) | this project |
 | Logo mark `src/assets/logo-mark.webp` | Taken from the company's own `driver-web-app` | the company's |
 | Hanken Grotesk (variable) | `@fontsource-variable/hanken-grotesk` | SIL Open Font License 1.1 |
 | JetBrains Mono (variable) | `@fontsource-variable/jetbrains-mono` | SIL Open Font License 1.1 |

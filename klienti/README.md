@@ -1,11 +1,11 @@
-# Dërgesa: public site and client portal
+# Merimonga: public site and client portal
 
 React 19 + Vite + Tailwind CSS 4 (JavaScript). Albanian is the default language, English the second.
 
-- Public site: landing page with a scroll-driven 3D hero, a worked chargeable-weight example and public tracking.
+- Public site: landing page with a 3D truck that drives all the time (scrolling moves the camera), a 3D road/sea/air stage, login and sign-up in a popup over half of the screen, a worked chargeable-weight example and public tracking.
 - Client portal: sign-up and sign-in, a five-step shipment wizard with live chargeable weight, quotes, shipments, addresses and profile.
 
-The backend is not connected yet. In development every API call is answered by a mock (MSW) with sample data, marked on screen with **"Të dhëna shembull"**. The mock is never part of a production build.
+The API is `backend/client` (see the main README). Set `VITE_USE_MOCKS=true` to work without it: every API call is then answered by a mock (MSW) with sample data, marked on screen with **"Të dhëna shembull"**. The mock is never part of a production build.
 
 ## Start
 
@@ -29,7 +29,7 @@ Without `VITE_MAPBOX_TOKEN` the maps fall back to a static route drawing and pla
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server with the mock API |
+| `npm run dev` | Dev server |
 | `npm run build` | Production build into `dist/` (no mock, no sample data) |
 | `npm run preview` | Serves the build |
 | `npm run lint` | ESLint |

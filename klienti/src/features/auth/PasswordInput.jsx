@@ -15,7 +15,7 @@ export const PasswordInput = forwardRef(function PasswordInput(props, ref) {
         onClick={() => setShow((s) => !s)}
         aria-pressed={show}
         aria-controls={props.id}
-        className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-[6px] text-nardo-deep outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-[6px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {show ? <EyeOff aria-hidden className="size-5" /> : <Eye aria-hidden className="size-5" />}
         <span className="sr-only">{show ? t('auth.hidePassword') : t('auth.showPassword')}</span>

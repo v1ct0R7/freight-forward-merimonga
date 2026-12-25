@@ -15,7 +15,7 @@ export const LIMITS = Object.freeze({
     types: ['application/pdf', 'image/jpeg', 'image/png'],
     extensions: ['pdf', 'jpg', 'jpeg', 'png'],
   },
-  password: { min: 12, max: 128 },
+  password: { min: 12, max: 72 },
   text: { description: 500, name: 120, address: 200 },
 })
 

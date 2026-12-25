@@ -18,7 +18,7 @@ export function SiteFooter() {
       <Notch direction="up" fill="var(--color-ink)" />
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-20 pb-10 md:px-10 lg:grid-cols-[1.2fr_1fr_1fr]">
         <div className="grid content-start gap-4">
-          <Logo inverted />
+          <Logo />
           <p className="measure text-steel">{t('footer.tagline')}</p>
         </div>
         <nav aria-label={t('footer.navLabel')}>

@@ -19,6 +19,8 @@ import { FieldError } from '@/components/shadcn/field'
 import { countryName } from '@/lib/format'
 import { COUNTRIES } from '@/features/shipment/schemas/constants'
 
+const glassRadio = 'hover:bg-white/10 has-[[data-state=checked]]:border-white has-[[data-state=checked]]:ring-white [&_[data-slot=radio-group-item][data-state=checked]]:bg-white'
+
 function Consent({ name, children, required }) {
   return (
     <Controller name={name} render={({ field, fieldState }) => (
@@ -98,7 +100,7 @@ export default function RegisterPage() {
         <div className="grid gap-4">
           <MailCheck aria-hidden className="size-10" />
           <p>{t('auth.register.verifyBody')}</p>
-          <Button asChild variant="light"><Link to="/hyr">{t('auth.login.submit')}</Link></Button>
+          <Button asChild variant="light"><Link to="/hyr" preventScrollReset>{t('auth.login.submit')}</Link></Button>
         </div>
       </AuthCard>
     )
@@ -108,6 +110,7 @@ export default function RegisterPage() {
 
   return (
     <AuthCard
+      className="max-w-[540px]"
       title={t('auth.register.title')}
       subtitle={accountType === 'business' ? t('auth.register.stepOf', { step, total: 2 }) : t('auth.register.subtitle')}
     >
@@ -118,17 +121,19 @@ export default function RegisterPage() {
             {errorKey && <AuthAlert>{t(errorKey)}</AuthAlert>}
             <ControlledField name="accountType" label={t('auth.register.accountType')} render={({ field }) => (
               <RadioGroup value={field.value} onValueChange={field.onChange} className="grid-cols-2" aria-label={t('auth.register.accountType')}>
-                <RadioCard id="acc-individual" value="individual" className="border-white/30 bg-white/10 text-white hover:bg-white/15">
+                <RadioCard id="acc-individual" value="individual" className={glassRadio}>
                   <span className="font-medium">{t('auth.register.individual')}</span>
                 </RadioCard>
-                <RadioCard id="acc-business" value="business" className="border-white/30 bg-white/10 text-white hover:bg-white/15">
+                <RadioCard id="acc-business" value="business" className={glassRadio}>
                   <span className="font-medium">{t('auth.register.business')}</span>
                 </RadioCard>
               </RadioGroup>
             )} />
-            <TextField name="name" label={t('auth.register.name')} autoComplete="name" />
+            <div className="grid items-start gap-4 sm:grid-cols-2">
+              <TextField name="name" label={t('auth.register.name')} autoComplete="name" />
+              <TextField name="phone" type="tel" label={t('auth.register.phone')} autoComplete="tel" inputMode="tel" description={t('auth.register.phoneHelp')} />
+            </div>
             <TextField name="email" type="email" label={t('auth.email')} autoComplete="email" inputMode="email" spellCheck={false} />
-            <TextField name="phone" type="tel" label={t('auth.register.phone')} autoComplete="tel" inputMode="tel" description={t('auth.register.phoneHelp')} />
             <ControlledField name="password" label={t('auth.password')} description={t('auth.register.passwordHelp')} render={({ field, id, invalid, describedBy }) => (
               <PasswordInput id={id} autoComplete="new-password" aria-invalid={invalid || undefined} aria-describedby={describedBy} {...field} />
             )} />
@@ -139,7 +144,7 @@ export default function RegisterPage() {
               {accountType === 'business' ? t('common.continue') : t('auth.register.submit')}
             </Button>
             <p className="text-center text-[15px]">
-              {t('auth.register.haveAccount')} <Link to="/hyr" className="underline underline-offset-2">{t('auth.login.submit')}</Link>
+              {t('auth.register.haveAccount')} <Link to={`/hyr${params.get('next') ? `?next=${encodeURIComponent(params.get('next'))}` : ''}`} preventScrollReset className="underline underline-offset-2">{t('auth.login.submit')}</Link>
             </p>
           </form>
         </FormProvider>
@@ -165,7 +170,7 @@ export default function RegisterPage() {
             />
             <TextField name="eori" label="EORI" optional autoComplete="off" spellCheck={false} className="[&_input]:font-mono [&_input]:uppercase" description={t('auth.register.eoriHelp')} />
             <div className="grid grid-cols-2 gap-2">
-              <Button type="button" variant="outline" size="lg" className="border-white/40 text-white hover:bg-white/10" onClick={() => setStep(1)}>{t('common.back')}</Button>
+              <Button type="button" variant="outline" size="lg" onClick={() => setStep(1)}>{t('common.back')}</Button>
               <Button type="submit" size="lg" disabled={register.isPending}>
                 {register.isPending && <Loader2 aria-hidden className="animate-spin" />}
                 {t('auth.register.submit')}
