@@ -51,7 +51,7 @@
     "incoterm_mode": "This Incoterm applies to sea transport only. Choose e.g. FCA, CPT or CIP.",
     "incoterm_place": "Enter the named place, e.g. Port of Durrës.",
     "file_type": "Only PDF, JPG or PNG files are allowed.",
-    "file_size": "Each file must be up to 10 MB.",
+    "file_size": "Each file must be up to 4 MB.",
     "file_count": "You can upload up to 10 files.",
     "container": "The container number is not valid (ISO 6346). Check the last digit.",
     "awb": "An AWB number has 11 digits and the last digit does not match.",

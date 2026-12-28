@@ -12,10 +12,15 @@ const documentModel = sequelize.define(
     // name the customer sees
     name: { type: DataTypes.STRING, allowNull: false },
     size: { type: DataTypes.INTEGER, allowNull: false },
-    // name of the file inside backend/uploads
     fileName: { type: DataTypes.STRING, allowNull: false },
+    // the file itself; lists do not load it, use documentModel.scope("withData") to read it
+    data: { type: DataTypes.BLOB("medium"), allowNull: true },
   },
-  { tableName: "documents" },
+  {
+    tableName: "documents",
+    defaultScope: { attributes: { exclude: ["data"] } },
+    scopes: { withData: {} },
+  },
 );
 
 export default documentModel;

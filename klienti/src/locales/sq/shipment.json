@@ -129,7 +129,7 @@
       "documents": "Dokumentet",
       "docKind": "Lloji i dokumentit",
       "chooseFiles": "Zgjidh skedarët",
-      "filesHelp": "PDF, JPG ose PNG, deri në 10 MB secili, deri në 10 skedarë.",
+      "filesHelp": "PDF, JPG ose PNG, deri në 4 MB secili, deri në 10 skedarë.",
       "removeFile": "Hiq {{name}}"
     },
     "review": {

@@ -61,7 +61,7 @@ Never edit a migration that others have already run.
 | `users`, `addresses` | customers and their address book |
 | `shipments` | one request of a customer: pick up, drop off, sender, receiver |
 | `orders` | the packages of a shipment, this is what the worker puts in containers |
-| `documents` | files uploaded with a shipment (the files are in `backend/uploads`) |
+| `documents` | files uploaded with a shipment (the file itself is in the `data` column, up to 4 MB) |
 | `containers` | containers, and the company or driver they are assigned to |
 | `companies`, `drivers`, `workers` | accounts created by the admin |
 

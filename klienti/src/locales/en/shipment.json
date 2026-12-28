@@ -129,7 +129,7 @@
       "documents": "Documents",
       "docKind": "Document type",
       "chooseFiles": "Choose files",
-      "filesHelp": "PDF, JPG or PNG, up to 10 MB each, up to 10 files.",
+      "filesHelp": "PDF, JPG or PNG, up to 4 MB each, up to 10 files.",
       "removeFile": "Remove {{name}}"
     },
     "review": {

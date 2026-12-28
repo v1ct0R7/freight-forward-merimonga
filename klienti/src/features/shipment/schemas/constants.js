@@ -10,7 +10,7 @@ export const LIMITS = Object.freeze({
   email: { max: 254 },
   temperature: { min: -30, max: 30 },
   files: {
-    maxBytes: 10 * 1024 * 1024,
+    maxBytes: 4 * 1024 * 1024,
     maxCount: 10,
     types: ['application/pdf', 'image/jpeg', 'image/png'],
     extensions: ['pdf', 'jpg', 'jpeg', 'png'],

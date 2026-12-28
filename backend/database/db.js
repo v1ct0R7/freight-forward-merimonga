@@ -1,4 +1,5 @@
-import { Sequelize } from "sequelize";
+import { ConnectionError, Sequelize } from "sequelize";
+import mysql2 from "mysql2";
 import "dotenv/config";
 
 // the one database that the admin, client and driver backends share
@@ -27,7 +28,11 @@ export const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
   host: DB_HOST,
   port: DB_PORT,
   dialect: "mysql",
-  dialectOptions: security,
+  dialectModule: mysql2, // Vercel only packs what is imported by name
+  dialectOptions: { ...security, connectTimeout: 5000 },
+  // A cloud database sometimes misses the first connection. Only errors from before the query
+  // was sent are tried again, so nothing can be saved twice.
+  retry: { max: 3, match: [ConnectionError, /closed state/] },
   logging: false,
 });
 
@@ -38,7 +43,8 @@ const connectDB = async () => {
     console.log("MySQL connected:", DB_NAME);
   } catch (error) {
     console.log("Database connection failed:", error.message);
-    process.exit(1);
+    // on Vercel the next request simply connects again
+    if (!process.env.VERCEL) process.exit(1);
   }
 };
 

@@ -63,6 +63,11 @@ app.use((error, req, res, next) => {
   });
 });
 
-app.listen(port, () => {
-  console.log("Client server started on port", port);
-});
+// Vercel calls the app itself, everywhere else it listens on a port
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log("Client server started on port", port);
+  });
+}
+
+export default app;

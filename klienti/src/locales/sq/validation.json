@@ -51,7 +51,7 @@
     "incoterm_mode": "Ky Incoterm vlen vetëm për transport detar. Zgjidh p.sh. FCA, CPT ose CIP.",
     "incoterm_place": "Shkruaj vendin e emërtuar, p.sh. Porti i Durrësit.",
     "file_type": "Lejohen vetëm skedarë PDF, JPG ose PNG.",
-    "file_size": "Çdo skedar duhet të jetë deri në 10 MB.",
+    "file_size": "Çdo skedar duhet të jetë deri në 4 MB.",
     "file_count": "Mund të ngarkosh deri në 10 skedarë.",
     "container": "Numri i kontejnerit nuk është i vlefshëm (ISO 6346). Kontrollo shifrën e fundit.",
     "awb": "Numri i AWB ka 11 shifra dhe shifra e fundit nuk përputhet.",

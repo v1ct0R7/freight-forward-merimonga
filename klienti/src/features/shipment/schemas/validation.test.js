@@ -214,7 +214,7 @@ describe('incoterm: valid for mode, named place required', () => {
 })
 
 const file = (o = {}) => ({ name: 'fatura.pdf', size: 1000, type: 'application/pdf', sniffed: 'application/pdf', kind: 'invoice', ...o })
-describe('files: PDF/JPG/PNG, ≤ 10 MB, ≤ 10 files, content checked', () => {
+describe('files: PDF/JPG/PNG, ≤ 4 MB, ≤ 10 files, content checked', () => {
   it('valid', () => expect(ok(fileMetaSchema, file())).toBe(true))
   it('invalid', () => {
     expect(msg(fileMetaSchema, file({ name: 'x.exe' }))).toBe('v.file_type')
@@ -222,8 +222,8 @@ describe('files: PDF/JPG/PNG, ≤ 10 MB, ≤ 10 files, content checked', () => {
     expect(msg(fileMetaSchema, file({ name: 'noext' }))).toBe('v.file_type')
   })
   it('boundary', () => {
-    expect(ok(fileMetaSchema, file({ size: 10 * 1024 * 1024 }))).toBe(true)
-    expect(msg(fileMetaSchema, file({ size: 10 * 1024 * 1024 + 1 }))).toBe('v.file_size')
+    expect(ok(fileMetaSchema, file({ size: 4 * 1024 * 1024 }))).toBe(true)
+    expect(msg(fileMetaSchema, file({ size: 4 * 1024 * 1024 + 1 }))).toBe('v.file_size')
     expect(ok(filesSchema, Array.from({ length: 10 }, () => file()))).toBe(true)
     expect(msg(filesSchema, Array.from({ length: 11 }, () => file()))).toBe('v.file_count')
   })
