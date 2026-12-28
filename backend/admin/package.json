@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Only tells Vercel that these files are ES modules, the packages are in ../package.json",
+  "type": "module"
+}

@@ -48,6 +48,11 @@ app.get("/", (req, res) => {
   res.send("API working");
 });
 
-app.listen(port, () => {
-  console.log("Admin server started on port", port);
-});
+// Vercel calls the app itself, everywhere else it listens on a port
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log("Admin server started on port", port);
+  });
+}
+
+export default app;
