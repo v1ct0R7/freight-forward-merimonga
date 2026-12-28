@@ -1,5 +1,8 @@
 {
   "private": true,
-  "description": "Only tells Vercel that these files are ES modules, the packages are in ../package.json",
-  "type": "module"
+  "description": "For Vercel only: these files are ES modules, and their packages are in ../package.json",
+  "type": "module",
+  "scripts": {
+    "postinstall": "cd .. && npm install"
+  }
 }
