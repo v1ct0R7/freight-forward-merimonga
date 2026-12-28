@@ -1,0 +1,12 @@
+{
+  "name": "freight-forward-merimonga",
+  "private": true,
+  "description": "Starts every part of the project on your computer",
+  "scripts": {
+    "dev": "concurrently -n backend,klienti,admin,driver -c blue,yellow,magenta,green \"npm run dev --prefix backend\" \"npm run dev --prefix klienti\" \"npm run dev --prefix admin\" \"npm run dev --prefix driver-web-app\"",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix klienti && npm install --prefix admin && npm install --prefix driver-web-app"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

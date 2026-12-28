@@ -25,22 +25,22 @@
 
 ## Start
 
-You need Node 22 and MySQL.
+You need Node 22 and a MySQL database (TiDB Cloud works too).
+
+The first time, in the main folder of the project:
 
 ```bash
-cd backend
-npm install
-cp .env.example .env   # then write your MySQL password and the secrets (SMTP_* sends the "forgot password" emails)
-npm run dev            # creates / updates the database and starts the three backends
+npm run install:all                       # installs the packages of every part
+cp backend/.env.example backend/.env      # then write the database password and the secrets (SMTP_* sends the "forgot password" emails)
 ```
 
-Then every frontend in its own terminal:
+Every other time, one command starts the three backends and the three frontends (Ctrl+C stops them all):
 
 ```bash
-cd klienti && npm install && npm run dev
-cd admin && npm install && npm run dev
-cd driver-web-app && npm install && npm run dev
+npm run dev
 ```
+
+It also creates / updates the database. To start only one part, run `npm run dev` inside its folder.
 
 The main admin logs in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`, and creates the companies, drivers and workers.
 

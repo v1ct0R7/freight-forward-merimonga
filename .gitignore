@@ -9,3 +9,6 @@
 *.njsproj
 *.sln
 *.sw?
+
+# Packages of the root (concurrently)
+node_modules
