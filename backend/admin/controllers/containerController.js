@@ -5,23 +5,42 @@ import orderModel from "../../database/models/orderModel.js";
 import userModel from "../../database/models/userModel.js";
 import companyModel from "../../database/models/companyModel.js";
 import driverModel from "../../database/models/driverModel.js";
+import shipmentModel from "../../database/models/shipmentModel.js";
+import { containerLimits, fittingTypes, pickOrders, spaceOf, whyNotFit } from "../utils/containerFit.js";
 
 const round = (n, digits) => {
   const f = 10 ** digits;
   return Math.round(n * f) / f;
 };
 
-const EPSILON = 0.000001;
-
 const customerInclude = { model: userModel, attributes: ["id", "name"] };
+// where the order goes, and how its packages can be turned
+const shipmentInclude = { model: shipmentModel, attributes: ["id", "origin", "destination", "packages"] };
 
-// container as plain json + how full it is
+const placeOf = (place) => (place ? { city: place.city, country: place.country } : null);
+
+// order as plain json + its route and the container types it fits in
+const serializeOrder = ({ Shipment, ...order }) => ({
+  ...order,
+  origin: placeOf(Shipment?.origin),
+  destination: placeOf(Shipment?.destination),
+  fitsIn: fittingTypes({ ...order, Shipment }),
+});
+
+// container as plain json + how full it is (100% = all the usable space)
 const serializeContainer = (container) => {
   const plain = container.get({ plain: true });
-  const orders = plain.Orders || [];
-  const used = round(orders.reduce((sum, o) => sum + o.volume, 0), 4);
-  const percent = plain.capacity > 0 ? round((used / plain.capacity) * 100, 1) : 0;
-  return { ...plain, Orders: orders, used, percent };
+  const orders = (plain.Orders || []).map(serializeOrder);
+  const limits = containerLimits(plain.type);
+  const used = spaceOf(orders);
+  return {
+    ...plain,
+    ...limits,
+    Orders: orders,
+    used: round(used.volume, 4),
+    usedWeight: round(used.weight, 2),
+    percent: round((used.volume / limits.usable) * 100, 1),
+  };
 };
 
 // everything the worker panel needs in one call
@@ -29,7 +48,7 @@ const getBoard = async (req, res) => {
   try {
     const pending = await orderModel.findAll({
       where: { containerId: null },
-      include: [customerInclude],
+      include: [customerInclude, shipmentInclude],
       order: [
         ["position", "ASC"],
         ["id", "DESC"],
@@ -38,7 +57,7 @@ const getBoard = async (req, res) => {
 
     const containers = await containerModel.findAll({
       include: [
-        { model: orderModel, include: [customerInclude] },
+        { model: orderModel, include: [customerInclude, shipmentInclude] },
         { model: companyModel, attributes: ["id", "name"] },
         {
           model: driverModel,
@@ -66,11 +85,11 @@ const getBoard = async (req, res) => {
 
     res.json({
       success: true,
-      pending,
+      pending: pending.map((order) => serializeOrder(order.get({ plain: true }))),
       containers: containers.map(serializeContainer),
       companies,
       drivers,
-      containerTypes: CONTAINER_TYPES,
+      containerTypes: CONTAINER_TYPES.map((t) => ({ ...t, ...containerLimits(t.type) })),
     });
   } catch (error) {
     console.log(error);
@@ -106,17 +125,16 @@ const createContainer = async (req, res) => {
   }
 };
 
-// volume of the orders already inside a container (optionally ignoring one order)
-const usedVolume = async (containerId, transaction, ignoreOrderId = null) => {
-  const orders = await orderModel.findAll({
-    where: {
-      containerId,
-      ...(ignoreOrderId && { id: { [Op.ne]: ignoreOrderId } }),
-    },
-    attributes: ["id", "length", "width", "height", "quantity"],
-    transaction,
-  });
-  return orders.reduce((sum, o) => sum + o.volume, 0);
+// the orders already inside a container
+const ordersInside = (containerId, transaction) =>
+  orderModel.findAll({ where: { containerId }, include: [shipmentInclude], transaction });
+
+const NOT_OPEN = "This container is completed. Reopen it to add orders";
+
+const NO_FIT = {
+  size: "A piece of this order is too big for this container",
+  weight: "This order is too heavy for this container",
+  volume: "Not enough space in this container for this order",
 };
 
 // rename a container or change its size
@@ -132,12 +150,11 @@ const updateContainer = async (req, res) => {
       if (name !== undefined) updates.name = name?.trim() || null;
 
       if (type !== undefined && type !== container.type) {
-        const newType = CONTAINER_TYPES.find((c) => c.type === type);
-        if (!newType) return { success: false, message: "Please select a container type" };
-
-        const used = await usedVolume(container.id, t);
-        if (used > newType.capacity + EPSILON) {
-          return { success: false, message: "The orders inside do not fit in this smaller container" };
+        if (!CONTAINER_TYPES.some((c) => c.type === type)) {
+          return { success: false, message: "Please select a container type" };
+        }
+        if (whyNotFit(await ordersInside(container.id, t), type)) {
+          return { success: false, message: "The orders inside do not fit in this type of container" };
         }
         updates.type = type;
       }
@@ -184,7 +201,11 @@ const moveOrder = async (req, res) => {
     const { orderId, containerId, index, workerId } = req.body;
 
     const result = await sequelize.transaction(async (t) => {
-      const order = await orderModel.findByPk(orderId, { transaction: t, lock: t.LOCK.UPDATE });
+      const order = await orderModel.findByPk(orderId, {
+        include: [shipmentInclude],
+        transaction: t,
+        lock: t.LOCK.UPDATE,
+      });
       if (!order) return { success: false, message: "Order not found" };
       if (order.pickedUpAt) {
         return { success: false, message: "The driver has already picked up this order" };
@@ -196,12 +217,14 @@ const moveOrder = async (req, res) => {
         const container = await containerModel.findByPk(targetId, { transaction: t, lock: t.LOCK.UPDATE });
         if (!container) return { success: false, message: "Container not found" };
         if (container.status !== "open") {
-          return { success: false, message: "This container is completed. Reopen it to add orders" };
+          return { success: false, message: NOT_OPEN };
         }
 
-        const used = await usedVolume(container.id, t, order.id);
-        if (used + order.volume > container.capacity + EPSILON) {
-          return { success: false, message: "Not enough space in this container for this order" };
+        // an order that is only moved up or down in its own container always fits
+        if (order.containerId !== container.id) {
+          const inside = await ordersInside(container.id, t);
+          const problem = whyNotFit([order], container.type, spaceOf(inside));
+          if (problem) return { success: false, message: NO_FIT[problem] };
         }
       }
 
@@ -233,6 +256,61 @@ const moveOrder = async (req, res) => {
       }
 
       return { success: true, message: targetId ? "Order added to container" : "Order moved to pending" };
+    });
+
+    res.json(result);
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: error.message });
+  }
+};
+
+// fill a container with the best combination of the given pending orders
+const autoFillContainer = async (req, res) => {
+  try {
+    const { id, workerId } = req.body;
+    const orderIds = (Array.isArray(req.body.orderIds) ? req.body.orderIds : []).filter(Number.isInteger);
+
+    const result = await sequelize.transaction(async (t) => {
+      // the oldest first. Orders that somebody else took in the meantime are left out
+      const orders = await orderModel.findAll({
+        where: { id: orderIds, containerId: null },
+        include: [shipmentInclude],
+        order: [["id", "ASC"]],
+        transaction: t,
+        lock: t.LOCK.UPDATE,
+      });
+      if (orders.length === 0) return { success: false, message: "There are no pending orders to add" };
+
+      const container = await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
+      if (!container) return { success: false, message: "Container not found" };
+      if (container.status !== "open") return { success: false, message: NOT_OPEN };
+
+      const inside = await ordersInside(container.id, t);
+      const picked = pickOrders(orders, container.type, spaceOf(inside));
+      if (picked.length === 0) {
+        return { success: false, message: "None of these orders fit in this container" };
+      }
+
+      let position = Math.max(-1, ...inside.map((o) => o.position));
+      for (const order of picked) {
+        position += 1;
+        await order.update(
+          { containerId: container.id, assignedBy: workerId, assignedAt: new Date(), position },
+          { transaction: t },
+        );
+      }
+
+      const left = orders.length - picked.length;
+      const { usable } = containerLimits(container.type);
+      const percent = round((spaceOf([...inside, ...picked]).volume / usable) * 100, 1);
+      const added = `${picked.length} ${picked.length === 1 ? "order" : "orders"} added, container ${percent}% full`;
+      return {
+        success: true,
+        message: left ? `${added}. ${left} did not fit and stayed in pending` : added,
+        added: picked.length,
+        left,
+      };
     });
 
     res.json(result);
@@ -321,6 +399,7 @@ export {
   updateContainer,
   removeContainer,
   moveOrder,
+  autoFillContainer,
   assignContainer,
   reopenContainer,
 };

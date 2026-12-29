@@ -45,7 +45,7 @@ const ContainerForm = ({ token, container, containerTypes, onClose, onSaved }) =
           onChange={(e) => setType(e.target.value)}
           options={containerTypes.map((t) => ({
             value: t.type,
-            label: `${t.label} — ${formatNumber(t.capacity)} m³`,
+            label: `${t.label} — ${formatNumber(t.usable)} m³ usable`,
           }))}
         />
 

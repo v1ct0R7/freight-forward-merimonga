@@ -1,4 +1,5 @@
 import { GripVertical, X } from "lucide-react";
+import { routeLabel } from "./routeUtils";
 import { formatNumber, formatSize } from "../common/format";
 
 // stops the click on the remove button from starting a drag
@@ -36,6 +37,7 @@ const OrderCard = ({ order, onRemove, draggable = true, overlay = false }) => (
         )}
       </div>
 
+      {routeLabel(order) && <p className="truncate text-black">{routeLabel(order)}</p>}
       {order.description && <p className="truncate text-gray-600">{order.description}</p>}
 
       <p className="mt-1 text-xs text-gray-500">

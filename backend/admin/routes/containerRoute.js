@@ -5,6 +5,7 @@ import {
   updateContainer,
   removeContainer,
   moveOrder,
+  autoFillContainer,
   assignContainer,
   reopenContainer,
 } from "../controllers/containerController.js";
@@ -18,6 +19,7 @@ containerRouter.post("/create", workerAuth, createContainer);
 containerRouter.post("/update", workerAuth, updateContainer);
 containerRouter.post("/remove", workerAuth, removeContainer);
 containerRouter.post("/move-order", workerAuth, moveOrder);
+containerRouter.post("/auto-fill", workerAuth, autoFillContainer);
 containerRouter.post("/assign", workerAuth, assignContainer);
 containerRouter.post("/reopen", workerAuth, reopenContainer);
 
