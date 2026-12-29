@@ -395,14 +395,14 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
             </Column>
 
             <Column
-              title="Containers"
+              title="My Containers"
               count={openContainers.length}
               action={
                 <div className="flex items-center gap-2">
                   <MinimizeAll containers={openContainers} minimized={minimized} onChange={minimizeAll} />
                   <button type="button" onClick={() => setContainerForm({ container: null })} className={btnPrimary}>
-                    <Plus className="h-4 w-4" />
                     {/* the columns are narrow on small laptops */}
+                    <Plus className="h-4 w-4 lg:max-xl:hidden" />
                     <span className="whitespace-nowrap">
                       Create<span className="lg:max-xl:hidden"> container</span>
                     </span>

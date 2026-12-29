@@ -43,9 +43,37 @@ const serializeContainer = (container) => {
   };
 };
 
-// everything the worker panel needs in one call
+// Workers only see and change the containers they created. The containers of a deleted worker have
+// no owner: everyone sees them, so their orders are not lost, until a worker uses one (see findOwn).
+const containersOf = (workerId) => ({
+  [Op.or]: [
+    { createdBy: workerId },
+    { createdBy: null },
+    { createdBy: { [Op.notIn]: sequelize.literal("(SELECT `id` FROM `workers`)") } },
+  ],
+});
+
+const NOT_YOURS = "Container not found. It may belong to another worker";
+
+// the container, only if this worker can change it. One without an owner then belongs to this worker.
+const findOwn = async (id, workerId, transaction) => {
+  const container = await containerModel.findOne({
+    where: { id: Number(id) || 0, ...containersOf(workerId) },
+    transaction,
+    lock: transaction.LOCK.UPDATE,
+  });
+  if (container && container.createdBy !== workerId) {
+    await container.update({ createdBy: workerId }, { transaction });
+  }
+  return container;
+};
+
+// everything the worker panel needs in one call: the pending orders are for every worker,
+// the containers only for the one who created them
 const getBoard = async (req, res) => {
   try {
+    const { workerId } = req.body;
+
     const pending = await orderModel.findAll({
       where: { containerId: null },
       include: [customerInclude, shipmentInclude],
@@ -56,6 +84,7 @@ const getBoard = async (req, res) => {
     });
 
     const containers = await containerModel.findAll({
+      where: containersOf(workerId),
       include: [
         { model: orderModel, include: [customerInclude, shipmentInclude] },
         { model: companyModel, attributes: ["id", "name"] },
@@ -86,7 +115,10 @@ const getBoard = async (req, res) => {
     res.json({
       success: true,
       pending: pending.map((order) => serializeOrder(order.get({ plain: true }))),
-      containers: containers.map(serializeContainer),
+      containers: containers.map((container) => ({
+        ...serializeContainer(container),
+        noOwner: container.createdBy !== workerId,
+      })),
       companies,
       drivers,
       containerTypes: CONTAINER_TYPES.map((t) => ({ ...t, ...containerLimits(t.type) })),
@@ -140,11 +172,11 @@ const NO_FIT = {
 // rename a container or change its size
 const updateContainer = async (req, res) => {
   try {
-    const { id, name, type } = req.body;
+    const { id, name, type, workerId } = req.body;
 
     const result = await sequelize.transaction(async (t) => {
-      const container = await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
-      if (!container) return { success: false, message: "Container not found" };
+      const container = await findOwn(id, workerId, t);
+      if (!container) return { success: false, message: NOT_YOURS };
 
       const updates = {};
       if (name !== undefined) updates.name = name?.trim() || null;
@@ -173,17 +205,18 @@ const updateContainer = async (req, res) => {
 // delete a container, its orders go back to pending
 const removeContainer = async (req, res) => {
   try {
-    const { id } = req.body;
+    const { id, workerId } = req.body;
 
     const result = await sequelize.transaction(async (t) => {
-      await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
-      if (await isOnTheRoad(id, t)) return { success: false, message: ON_THE_ROAD };
+      const container = await findOwn(id, workerId, t);
+      if (!container) return { success: false, message: NOT_YOURS };
+      if (await isOnTheRoad(container.id, t)) return { success: false, message: ON_THE_ROAD };
 
       await orderModel.update(
         { containerId: null, assignedBy: null, assignedAt: null, position: 0 },
-        { where: { containerId: id }, transaction: t },
+        { where: { containerId: container.id }, transaction: t },
       );
-      await containerModel.destroy({ where: { id }, transaction: t });
+      await container.destroy({ transaction: t });
       return { success: true, message: "Container removed" };
     });
 
@@ -210,12 +243,16 @@ const moveOrder = async (req, res) => {
       if (order.pickedUpAt) {
         return { success: false, message: "The driver has already picked up this order" };
       }
+      // another worker may have taken it while it was still in pending on this screen
+      if (order.containerId && !(await findOwn(order.containerId, workerId, t))) {
+        return { success: false, message: "Another worker already put this order in a container" };
+      }
 
       const targetId = containerId || null;
 
       if (targetId) {
-        const container = await containerModel.findByPk(targetId, { transaction: t, lock: t.LOCK.UPDATE });
-        if (!container) return { success: false, message: "Container not found" };
+        const container = await findOwn(targetId, workerId, t);
+        if (!container) return { success: false, message: NOT_YOURS };
         if (container.status !== "open") {
           return { success: false, message: NOT_OPEN };
         }
@@ -282,8 +319,8 @@ const autoFillContainer = async (req, res) => {
       });
       if (orders.length === 0) return { success: false, message: "There are no pending orders to add" };
 
-      const container = await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
-      if (!container) return { success: false, message: "Container not found" };
+      const container = await findOwn(id, workerId, t);
+      if (!container) return { success: false, message: NOT_YOURS };
       if (container.status !== "open") return { success: false, message: NOT_OPEN };
 
       const inside = await ordersInside(container.id, t);
@@ -331,8 +368,8 @@ const assignContainer = async (req, res) => {
     }
 
     const result = await sequelize.transaction(async (t) => {
-      const container = await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
-      if (!container) return { success: false, message: "Container not found" };
+      const container = await findOwn(id, workerId, t);
+      if (!container) return { success: false, message: NOT_YOURS };
 
       const orderCount = await orderModel.count({ where: { containerId: container.id }, transaction: t });
       if (orderCount === 0) {
@@ -372,12 +409,12 @@ const assignContainer = async (req, res) => {
 // reopen a completed container so the worker can keep editing it
 const reopenContainer = async (req, res) => {
   try {
-    const { id } = req.body;
+    const { id, workerId } = req.body;
 
     const result = await sequelize.transaction(async (t) => {
-      const container = await containerModel.findByPk(id, { transaction: t, lock: t.LOCK.UPDATE });
-      if (!container) return { success: false, message: "Container not found" };
-      if (await isOnTheRoad(id, t)) return { success: false, message: ON_THE_ROAD };
+      const container = await findOwn(id, workerId, t);
+      if (!container) return { success: false, message: NOT_YOURS };
+      if (await isOnTheRoad(container.id, t)) return { success: false, message: ON_THE_ROAD };
 
       await container.update(
         { status: "open", companyId: null, driverId: null, completedBy: null, completedAt: null },

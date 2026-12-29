@@ -8,8 +8,9 @@ const MAX_LINES = 50;
 const MAX_QUANTITY = 9999;
 const MAX_CM = 1360;
 const MAX_ORDERS = 200;
-// an order must fit in the smallest container (20ft), so big lines are split in more orders
-const MAX_ORDER_M3 = 33.2;
+// an order must fit in the smallest container (20ft), so big lines are split in more orders.
+// 28.22 is its usable space, 85% of 33.2 (see backend/admin/utils/containerFit.js)
+const MAX_ORDER_M3 = 28.22;
 
 const round = (n, digits = 2) => Math.round(n * 10 ** digits) / 10 ** digits;
 
