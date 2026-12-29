@@ -56,7 +56,7 @@ const Workers = ({ token }) => {
       {deleting && (
         <ConfirmModal
           title="Delete worker"
-          message={`Delete "${deleting.name}"? They will not be able to log in anymore.`}
+          message={`Delete "${deleting.name}"? They will not be able to log in anymore. Their containers stay, and another worker can take them over.`}
           onConfirm={confirmDelete}
           onClose={() => setDeleting(null)}
         />
