@@ -4,7 +4,7 @@ import SortableOrder from "./SortableOrder";
 import { PENDING } from "./boardUtils";
 
 // the pending orders, a drop zone where orders can be returned from a container
-const PendingList = ({ keys, ordersByKey, isOver }) => {
+const PendingList = ({ keys, ordersByKey, isOver, emptyText }) => {
   const { setNodeRef } = useDroppable({ id: PENDING });
 
   return (
@@ -18,9 +18,7 @@ const PendingList = ({ keys, ordersByKey, isOver }) => {
         ))}
       </SortableContext>
 
-      {keys.length === 0 && (
-        <p className="py-8 text-center text-sm text-gray-400">No pending orders</p>
-      )}
+      {keys.length === 0 && <p className="py-8 text-center text-sm text-gray-400">{emptyText}</p>}
     </div>
   );
 };

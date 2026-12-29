@@ -39,19 +39,31 @@ export const buildOrderMap = (pending, containers) => {
 export const findList = (lists, key) =>
   key in lists ? key : Object.keys(lists).find((listKey) => lists[listKey].includes(key));
 
-// cubic meters used by the orders of a list
-export const listVolume = (lists, listKey, ordersByKey, ignoreKey = null) =>
+// cubic meters and kg of the orders of a list
+export const listSpace = (lists, listKey, ordersByKey, ignoreKey = null) =>
   (lists[listKey] || [])
-    .filter((key) => key !== ignoreKey)
-    .reduce((sum, key) => sum + (ordersByKey[key]?.volume || 0), 0);
+    .filter((key) => key !== ignoreKey && ordersByKey[key])
+    .reduce(
+      (sum, key) => ({
+        volume: sum.volume + ordersByKey[key].volume,
+        weight: sum.weight + ordersByKey[key].weight,
+      }),
+      { volume: 0, weight: 0 },
+    );
 
-// does the order fit in the list (pending always fits)?
-export const canFit = (lists, listKey, activeKey, ordersByKey, capacities) => {
-  if (listKey === PENDING) return true;
-  const capacity = capacities[listKey];
-  if (capacity === undefined) return false;
-  const used = listVolume(lists, listKey, ordersByKey, activeKey);
-  return used + (ordersByKey[activeKey]?.volume || 0) <= capacity + EPSILON;
+// why the order cannot go in the list, or null when it fits (pending always fits).
+// The limits come from the server, which checks them again when the order is dropped.
+export const whyNotFit = (lists, listKey, activeKey, ordersByKey, containersByKey) => {
+  if (listKey === PENDING) return null;
+  const container = containersByKey[listKey];
+  const order = ordersByKey[activeKey];
+  if (!container || !order) return "This container is not open";
+
+  const used = listSpace(lists, listKey, ordersByKey, activeKey);
+  if (!order.fitsIn.includes(container.type)) return "A piece of this order is too big for this container";
+  if (used.weight + order.weight > container.maxWeight + EPSILON) return "This order is too heavy for this container";
+  if (used.volume + order.volume > container.usable + EPSILON) return "Not enough space for this order";
+  return null;
 };
 
 // moves the active order to another list, next to the item it is over

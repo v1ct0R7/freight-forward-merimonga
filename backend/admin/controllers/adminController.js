@@ -7,6 +7,7 @@ import workerModel from "../../database/models/workerModel.js";
 import userModel from "../../database/models/userModel.js";
 import orderModel from "../../database/models/orderModel.js";
 import containerModel from "../../database/models/containerModel.js";
+import { containerLimits, spaceOf } from "../utils/containerFit.js";
 
 // compares two strings without leaking timing information
 const safeEqual = (a, b) => {
@@ -80,10 +81,8 @@ const getStats = async (req, res) => {
 
       const created = allContainers.filter((c) => c.createdBy === worker.id).length;
       const done = allContainers.filter((c) => c.status === "completed" && c.completedBy === worker.id);
-      const fills = done.map((c) => {
-        const used = c.Orders.reduce((sum, o) => sum + o.volume, 0);
-        return c.capacity > 0 ? (used / c.capacity) * 100 : 0;
-      });
+      // the same % the worker sees on the board
+      const fills = done.map((c) => (spaceOf(c.Orders).volume / containerLimits(c.type).usable) * 100);
       const avgFill = fills.length ? fills.reduce((a, b) => a + b, 0) / fills.length : 0;
 
       return {

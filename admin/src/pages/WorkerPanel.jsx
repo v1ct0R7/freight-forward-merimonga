@@ -28,18 +28,22 @@ import CompletedContainer from "../components/WorkerPanel/CompletedContainer";
 import OrderCard from "../components/WorkerPanel/OrderCard";
 import ContainerForm from "../components/WorkerPanel/ContainerForm";
 import AssignModal from "../components/WorkerPanel/AssignModal";
+import RouteFilter from "../components/WorkerPanel/RouteFilter";
+import AutoFillModal from "../components/WorkerPanel/AutoFillModal";
+import MinimizeAll from "../components/WorkerPanel/MinimizeAll";
+import { NO_FILTER, matchesRoute, placeLabel, placeOptions } from "../components/WorkerPanel/routeUtils";
 import {
   PENDING,
   buildLists,
   buildOrderMap,
-  canFit,
   containerKey,
   findList,
   idFromKey,
+  listSpace,
   listToContainerId,
-  listVolume,
   moveBetweenLists,
   reorderInList,
+  whyNotFit,
 } from "../components/WorkerPanel/boardUtils";
 
 const REFRESH_EVERY = 30000;
@@ -49,10 +53,13 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
   const [lists, setLists] = useState({ [PENDING]: [] });
   const [activeKey, setActiveKey] = useState(null);
   const [overListKey, setOverListKey] = useState(null);
-  const [blockedKey, setBlockedKey] = useState(null);
+  const [blocked, setBlocked] = useState(null); // { listKey, reason } when the order does not fit
   const [containerForm, setContainerForm] = useState(null); // { container } when open
   const [assigning, setAssigning] = useState(null);
   const [deleting, setDeleting] = useState(null);
+  const [filter, setFilter] = useState(NO_FILTER);
+  const [autoFilling, setAutoFilling] = useState(false);
+  const [minimized, setMinimized] = useState([]); // ids of the minimized containers
   const { toast, showToast } = useToast();
 
   const originRef = useRef(null);
@@ -100,24 +107,39 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
     return () => clearInterval(timer);
   }, [fetchBoard]);
 
-  const { ordersByKey, capacities, openContainers, completedContainers } = useMemo(() => {
-    if (!data) return { ordersByKey: {}, capacities: {}, openContainers: [], completedContainers: [] };
+  const { ordersByKey, containersByKey, openContainers, completedContainers } = useMemo(() => {
+    if (!data) return { ordersByKey: {}, containersByKey: {}, openContainers: [], completedContainers: [] };
 
     const open = data.containers.filter((c) => c.status === "open");
-    const capacityMap = {};
-    open.forEach((c) => {
-      capacityMap[containerKey(c.id)] = c.capacity;
-    });
-
     return {
       ordersByKey: buildOrderMap(data.pending, data.containers),
-      capacities: capacityMap,
+      containersByKey: Object.fromEntries(open.map((c) => [containerKey(c.id), c])),
       openContainers: open,
       completedContainers: data.containers
         .filter((c) => c.status === "completed")
         .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)),
     };
   }, [data]);
+
+  const { origins, destinations } = useMemo(() => {
+    const orders = Object.values(ordersByKey);
+    return {
+      origins: placeOptions(orders, "origin", filter),
+      destinations: placeOptions(orders, "destination", filter),
+    };
+  }, [ordersByKey, filter]);
+
+  // the pending orders of the chosen route (the dragged order is always visible)
+  const visiblePending = lists[PENDING].filter(
+    (key) => key === activeKey || matchesRoute(ordersByKey[key], filter),
+  );
+  const isFiltered = Boolean(filter.origin || filter.destination);
+
+  const toggleMinimized = (id) =>
+    setMinimized((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
+
+  const minimizeAll = (ids, minimize) =>
+    setMinimized((current) => [...current.filter((id) => !ids.includes(id)), ...(minimize ? ids : [])]);
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
@@ -164,7 +186,7 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
   const resetDrag = () => {
     setActiveKey(null);
     setOverListKey(null);
-    setBlockedKey(null);
+    setBlocked(null);
     lastOverId.current = null;
     originRef.current = null;
   };
@@ -183,7 +205,7 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
   const handleDragOver = ({ active, over }) => {
     if (!over) {
       setOverListKey(null);
-      setBlockedKey(null);
+      setBlocked(null);
       return;
     }
 
@@ -192,17 +214,24 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
     setOverListKey(overList || null);
 
     if (!overList || !activeList || overList === activeList) {
-      setBlockedKey(null);
+      setBlocked(null);
       return;
     }
 
-    // a full container does not accept the order, show it in red
-    if (!canFit(lists, overList, active.id, ordersByKey, capacities)) {
-      setBlockedKey(overList);
+    // the container does not accept the order, show it in red (it can always go back where it was)
+    const reason =
+      overList === originRef.current?.list
+        ? null
+        : whyNotFit(lists, overList, active.id, ordersByKey, containersByKey);
+    if (reason) {
+      setBlocked({ listKey: overList, reason });
       return;
     }
 
-    setBlockedKey(null);
+    setBlocked(null);
+    // a minimized container does not show its orders: the order goes in when it is dropped
+    if (minimized.includes(listToContainerId(overList))) return;
+
     const translated = active.rect.current.translated;
     const isBelowOver = translated ? translated.top > over.rect.top + over.rect.height : false;
     recentlyMoved.current = true;
@@ -234,10 +263,11 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
     }
 
     if (overList !== currentList) {
-      // the order was not moved while dragging because the container is full
-      if (!canFit(lists, overList, active.id, ordersByKey, capacities)) {
-        const container = openContainers.find((c) => containerKey(c.id) === overList);
-        showToast(`Not enough space in ${container ? containerName(container) : "this container"}`, "error");
+      // the order was not moved while dragging: it does not fit, or the container is minimized
+      const reason =
+        overList === origin.list ? null : whyNotFit(lists, overList, active.id, ordersByKey, containersByKey);
+      if (reason) {
+        showToast(reason, "error");
         revert();
         finish();
         return;
@@ -303,6 +333,12 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
     fetchBoard();
   };
 
+  const onAutoFilled = (message) => {
+    setAutoFilling(false);
+    showToast(message);
+    fetchBoard();
+  };
+
   const activeOrder = activeKey ? ordersByKey[activeKey] : null;
 
   return (
@@ -336,10 +372,24 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
           onDragCancel={handleDragCancel}
         >
           <main className="grid min-h-0 flex-1 gap-4 p-4 lg:grid-cols-3 lg:p-6">
-            <Column title="Pending Orders" count={lists[PENDING].length}>
+            <Column
+              title="Pending Orders"
+              count={isFiltered ? `${visiblePending.length} of ${lists[PENDING].length}` : lists[PENDING].length}
+              toolbar={
+                <RouteFilter
+                  filter={filter}
+                  onChange={setFilter}
+                  origins={origins}
+                  destinations={destinations}
+                  count={visiblePending.length}
+                  onAutoFill={() => setAutoFilling(true)}
+                />
+              }
+            >
               <PendingList
-                keys={lists[PENDING]}
+                keys={visiblePending}
                 ordersByKey={ordersByKey}
+                emptyText={isFiltered ? "No pending orders for this route" : "No pending orders"}
                 isOver={overListKey === PENDING && activeKey && findList(lists, activeKey) !== PENDING}
               />
             </Column>
@@ -348,10 +398,16 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
               title="Containers"
               count={openContainers.length}
               action={
-                <button type="button" onClick={() => setContainerForm({ container: null })} className={btnPrimary}>
-                  <Plus className="h-4 w-4" />
-                  Create container
-                </button>
+                <div className="flex items-center gap-2">
+                  <MinimizeAll containers={openContainers} minimized={minimized} onChange={minimizeAll} />
+                  <button type="button" onClick={() => setContainerForm({ container: null })} className={btnPrimary}>
+                    <Plus className="h-4 w-4" />
+                    {/* the columns are narrow on small laptops */}
+                    <span className="whitespace-nowrap">
+                      Create<span className="lg:max-xl:hidden"> container</span>
+                    </span>
+                  </button>
+                </div>
               }
             >
               {openContainers.length === 0 && (
@@ -369,9 +425,11 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
                     listKey={listKey}
                     keys={lists[listKey] || []}
                     ordersByKey={ordersByKey}
-                    used={listVolume(lists, listKey, ordersByKey)}
-                    isOver={overListKey === listKey && blockedKey !== listKey}
-                    blocked={blockedKey === listKey}
+                    space={listSpace(lists, listKey, ordersByKey)}
+                    isOver={overListKey === listKey && blocked?.listKey !== listKey}
+                    blocked={blocked?.listKey === listKey ? blocked.reason : null}
+                    minimized={minimized.includes(container.id)}
+                    onToggle={toggleMinimized}
                     onEdit={(c) => setContainerForm({ container: c })}
                     onDelete={setDeleting}
                     onAssign={setAssigning}
@@ -381,7 +439,11 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
               })}
             </Column>
 
-            <Column title="Completed Containers" count={completedContainers.length}>
+            <Column
+              title="Completed Containers"
+              count={completedContainers.length}
+              action={<MinimizeAll containers={completedContainers} minimized={minimized} onChange={minimizeAll} />}
+            >
               {completedContainers.length === 0 && (
                 <p className="py-8 text-center text-sm text-gray-400">
                   Containers show up here after they are assigned.
@@ -392,6 +454,8 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
                 <CompletedContainer
                   key={container.id}
                   container={container}
+                  minimized={minimized.includes(container.id)}
+                  onToggle={toggleMinimized}
                   onReassign={setAssigning}
                   onReopen={reopenContainer}
                   onRemoveOrder={removeOrderFromContainer}
@@ -411,6 +475,18 @@ const WorkerPanel = ({ token, workerName, onLogout }) => {
           containerTypes={data.containerTypes}
           onClose={() => setContainerForm(null)}
           onSaved={onFormSaved}
+        />
+      )}
+
+      {autoFilling && data && (
+        <AutoFillModal
+          token={token}
+          title={`${placeLabel(origins, filter.origin)} → ${placeLabel(destinations, filter.destination)}`}
+          orders={visiblePending.map((key) => ordersByKey[key])}
+          filter={filter}
+          containers={openContainers}
+          onClose={() => setAutoFilling(false)}
+          onSaved={onAutoFilled}
         />
       )}
 
